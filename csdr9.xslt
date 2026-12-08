@@ -60,12 +60,30 @@
 		</error>
 	</xsl:template>
 
+    <xsl:template match="*" mode="strip">
+        <xsl:element name="{local-name()}">
+            <xsl:apply-templates select="@*|node()" mode="strip"/>
+        </xsl:element>
+    </xsl:template>
 
-	<xsl:template match="/">
-		<result>
-			<xsl:apply-templates />
-		</result>
-	</xsl:template>
+    <xsl:template match="@*" mode="strip">
+        <xsl:copy/>
+    </xsl:template>
+
+    <xsl:template match="text()|comment()|processing-instruction()"
+                  mode="strip">
+        <xsl:copy/>
+    </xsl:template>
+
+    <xsl:template match="/">
+        <xsl:variable name="clean">
+            <xsl:apply-templates select="*" mode="strip"/>
+        </xsl:variable>
+
+        <result>
+            <xsl:apply-templates select="exsl:node-set($clean)/*"/>
+        </result>
+    </xsl:template>
 
 	<xsl:template match="/Document/SttlmIntlrRpt/RptHdr">
 		<xsl:if test="Ccy != 'EUR'">
