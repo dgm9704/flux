@@ -2,7 +2,7 @@
 	xmlns:exsl="http://exslt.org/common" xmlns:func="http://exslt.org/functions"
 	xmlns:str="http://exslt.org/strings" xmlns:my="http://example.org/my"
 	xmlns:date="http://exslt.org/dates-and-times"
-	xmlns:p="urn:iso:std:iso:20022:tech:xsd:auth.100.001.01" exclude-result-prefixes="my p"
+	exclude-result-prefixes="my"
 	extension-element-prefixes="func str exsl date">
 
 	<xsl:output indent="yes" method="xml" />
@@ -46,13 +46,32 @@
 		</error>
 	</xsl:template>
 
+	<xsl:template match="*" mode="strip">
+		<xsl:element name="{local-name()}">
+			<xsl:apply-templates select="@*|node()" mode="strip" />
+		</xsl:element>
+	</xsl:template>
+
+	<xsl:template match="@*" mode="strip">
+		<xsl:copy />
+	</xsl:template>
+
+	<xsl:template match="text()|comment()|processing-instruction()"
+		mode="strip">
+		<xsl:copy />
+	</xsl:template>
+
 	<xsl:template match="/">
+		<xsl:variable name="clean">
+			<xsl:apply-templates select="*" mode="strip" />
+		</xsl:variable>
+
 		<result>
-			<xsl:apply-templates />
+			<xsl:apply-templates select="exsl:node-set($clean)/*" />
 		</result>
 	</xsl:template>
 
-	<xsl:template match="p:RptgPrd/p:FrDt">
+	<xsl:template match="RptgPrd/FrDt">
 		<xsl:if test="date:day-in-month(.) != 1">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-001'" />
@@ -61,7 +80,7 @@
 		</xsl:if>
 	</xsl:template>
 
-	<xsl:template match="p:RptgPrd/p:ToDt">
+	<xsl:template match="RptgPrd/ToDt">
 		<xsl:variable name="date" select="." />
 		<xsl:choose>
 			<xsl:when test="date:time($date) != ''">
@@ -99,29 +118,29 @@
 
 	<!-- MSF-010 requires lookup -->
 
-	<xsl:template match="p:MnthlyAggt/p:Ttl">
-		<xsl:if test="p:Sttld/p:Vol + p:Faild/p:Vol != p:Ttl/p:Vol ">
+	<xsl:template match="MnthlyAggt/Ttl">
+		<xsl:if test="Sttld/Vol + Faild/Vol != Ttl/Vol ">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-011'" />
-				<xsl:with-param name="context" select="p:Ttl/p:Vol|p:Sttld/p:Vol|p:Faild/p:Vol" />
+				<xsl:with-param name="context" select="Ttl/Vol|Sttld/Vol|Faild/Vol" />
 			</xsl:call-template>
 		</xsl:if>
-		<xsl:if test="p:Faild/p:Vol div p:Ttl/p:Vol != p:FaildRate/p:Vol">
+		<xsl:if test="Faild/Vol div Ttl/Vol != FaildRate/Vol">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-012'" />
-				<xsl:with-param name="context" select="p:Faild/p:Vol|p:Ttl/p:Vol|p:FaildRate/p:Vol" />
+				<xsl:with-param name="context" select="Faild/Vol|Ttl/Vol|FaildRate/Vol" />
 			</xsl:call-template>
 		</xsl:if>
-		<xsl:if test="p:Sttld/p:Val + p:Faild/p:Val != p:Ttl/p:Val ">
+		<xsl:if test="Sttld/Val + Faild/Val != Ttl/Val ">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-013'" />
-				<xsl:with-param name="context" select="p:Ttl/p:Val|p:Sttld/p:Val|p:Faild/p:Val" />
+				<xsl:with-param name="context" select="Ttl/Val|Sttld/Val|Faild/Val" />
 			</xsl:call-template>
 		</xsl:if>
-		<xsl:if test="p:Faild/p:Val div p:Ttl/p:Val != p:FaildRate/p:Val">
+		<xsl:if test="Faild/Val div Ttl/Val != FaildRate/Val">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-014'" />
-				<xsl:with-param name="context" select="p:Faild/p:Val|p:Ttl/p:Val|p:FaildRate/p:Val" />
+				<xsl:with-param name="context" select="Faild/Val|Ttl/Val|FaildRate/Val" />
 			</xsl:call-template>
 		</xsl:if>
 	</xsl:template>
