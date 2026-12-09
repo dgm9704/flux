@@ -303,14 +303,14 @@
 			</xsl:call-template>
 		</xsl:if>
 
-		<xsl:if test="Aggt/Faild/Vol * 100 div Aggt/Ttl/Val != FaildRate/Val">
+		<xsl:if test="Aggt/Faild/Val * 100 div Aggt/Ttl/Val != FaildRate/Val">
 			<xsl:call-template name="CSDR9Error">
 				<xsl:with-param
 						name="code"
 						select="'INS-024.3'" />
 				<xsl:with-param
 						name="context"
-						select="Aggt/Faild/Vol|Aggt/Ttl/Val|FaildRate/Val" />
+						select="Aggt/Faild/Val|Aggt/Ttl/Val|FaildRate/Val" />
 			</xsl:call-template>
 		</xsl:if>
 	</xsl:template>
@@ -653,7 +653,7 @@
 			<xsl:call-template name="CSDR9Error">
 				<xsl:with-param
 						name="code"
-						select="'INS-034.2'" />
+						select="'INS-032.2'" />
 				<xsl:with-param
 						name="context"
 						select="Aggt/Sttld/Val|Aggt/Faild/Val|Aggt/Ttl/Val" />
