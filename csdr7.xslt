@@ -188,6 +188,16 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:if test="Aggt/Sttld/Vol + Aggt/Faild/Vol != Aggt/Ttl/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-018'" />
+				<xsl:with-param
+					name="context"
+					select="Aggt/Sttld/Vol|Aggt/Faild/Vol|Aggt/Ttl/Vol|Rank" />
+			</xsl:call-template>
+		</xsl:if>
 	</xsl:template>
 
 
