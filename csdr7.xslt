@@ -266,6 +266,35 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:if test="count(HghstInVal/Rank) != count(HghstInVal/Rank[not(. = preceding::Rank)])">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-031'" />
+				<xsl:with-param
+					name="context"
+					select="HghstInVal/Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:variable name="MSF-032">
+			<xsl:for-each select="HghstInVal/Rank">
+				<xsl:sort select="." data-type="number" />
+				<xsl:if test=". != position()">true</xsl:if>
+			</xsl:for-each>
+		</xsl:variable>
+
+		<xsl:if test="contains($MSF-023, 'true')">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-032'" />
+				<xsl:with-param
+					name="context"
+					select="HghstInVol/Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
 		<xsl:apply-templates />
 
 	</xsl:template>
@@ -273,6 +302,71 @@
 	<!-- MSF-024 sorting and comparing -->
 	<!-- MSF-025 sorting and comparing -->
 
+	<xsl:template match="PtcptInFail/HghstInVal">
+		<xsl:variable
+			name="lei"
+			select="LEI" />
+		<xsl:if test="count(../HghstInVol[LEI = $lei]) &gt; 1">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-026'" />
+				<xsl:with-param
+					name="context"
+					select="LEI|Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="Aggt/Sttld/Vol + Aggt/Faild/Vol != Aggt/Ttl/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-027'" />
+				<xsl:with-param
+					name="context"
+					select="Aggt/Sttld/Vol|Aggt/Faild/Vol|Aggt/Ttl/Vol|Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="Aggt/Sttld/Vol * 100 div Aggt/Ttl/Vol != Aggt/FaildRate/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-028'" />
+				<xsl:with-param
+					name="context"
+					select="Aggt/Sttld/Vol|Aggt/Ttl/Vol|Aggt/FaildRate/Vol|Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="Aggt/Sttld/Val + Aggt/Faild/Val != Aggt/Ttl/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-029'" />
+				<xsl:with-param
+					name="context"
+					select="Aggt/Sttld/Val|Aggt/Faild/Val|Aggt/Ttl/Val|Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="Aggt/Faild/Val * 100 div Aggt/Ttl/Val != Aggt/FaildRate/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-030'" />
+				<xsl:with-param
+					name="context"
+					select="Aggt/Faild/Val|Aggt/Ttl/Val|Aggt/FaildRate/Val|Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
+	</xsl:template>
+
+
+	<!-- MSF-033 sorting and comparing -->
+	<!-- MSF-034 sorting and comparing -->
+	<!-- MSF-035 sorting and comparing -->
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
