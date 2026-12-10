@@ -155,8 +155,6 @@
 		</xsl:if>
 	</xsl:template>
 
-	<!-- MSF-015 requires LEI check -->
-
 	<xsl:template match="PtcptInFail/*/LEI">
 		<xsl:variable
 			name="lei"
@@ -238,34 +236,42 @@
 	</xsl:template>
 
 	<xsl:template match="PtcptInFail">
-		<xsl:variable name="ranks" select="HghstInVol/Rank" />
-		<xsl:variable name="unique" select="$ranks[not(. = preceding::Rank)]" />
 
-		<xsl:if test="count($ranks) != count($unique)">
+		<xsl:if test="count(HghstInVol/Rank) != count(HghstInVol/Rank[not(. = preceding::Rank)])">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param
 					name="code"
 					select="'MSF-022'" />
 				<xsl:with-param
 					name="context"
-					select="$ranks" />
+					select="HghstInVol/Rank" />
 			</xsl:call-template>
 		</xsl:if>
 
-		<xsl:if test="not(math:min($ranks) = 1 and count($ranks) = math:max($ranks) and count($ranks) = count($unique))">
+		<xsl:variable name="MSF-023">
+			<xsl:for-each select="HghstInVol/Rank">
+				<xsl:sort select="." data-type="number" />
+				<xsl:if test=". != position()">true</xsl:if>
+			</xsl:for-each>
+		</xsl:variable>
+
+		<xsl:if test="contains($MSF-023, 'true')">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param
 					name="code"
 					select="'MSF-023'" />
 				<xsl:with-param
 					name="context"
-					select="$ranks" />
+					select="HghstInVol/Rank" />
 			</xsl:call-template>
 		</xsl:if>
 
 		<xsl:apply-templates />
 
 	</xsl:template>
+
+	<!-- MSF-024 sorting and comparing -->
+	<!-- MSF-025 sorting and comparing -->
 
 
 	<xsl:template match="text()|@*">
