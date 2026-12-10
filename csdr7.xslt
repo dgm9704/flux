@@ -71,37 +71,33 @@
 		</result>
 	</xsl:template>
 
-	<xsl:template match="RptgPrd/FrDt">
-		<xsl:if test="date:day-in-month(.) != 1">
+	<xsl:template match="RptgPrd">
+		<xsl:if test="date:day-in-month(FrDt) != 1">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-001'" />
-				<xsl:with-param name="context" select="." />
+				<xsl:with-param name="context" select="FrDt" />
 			</xsl:call-template>
 		</xsl:if>
-	</xsl:template>
 
-	<xsl:template match="RptgPrd/ToDt">
-		<xsl:variable name="date" select="." />
-		<xsl:choose>
-			<xsl:when test="date:time($date) != ''">
-				<xsl:call-template name="CSDR7Error">
-					<xsl:with-param name="code" select="'MSF-002'" />
-					<xsl:with-param name="context" select="." />
-				</xsl:call-template>
-			</xsl:when>
-			<xsl:otherwise>
-				<xsl:variable name="monthadded" select="date:add($date, 'P1M')" />
-				<xsl:variable name="firstofnext"
-					select="concat(date:year($monthadded),'-',str:align(date:month-in-year($monthadded),'00', 'right'),'-01')" />
-				<xsl:variable name="lastofmonth" select="date:add($firstofnext,'-P1D')" />
-				<xsl:if test="$date != $lastofmonth">
-					<xsl:call-template name="CSDR7Error">
-						<xsl:with-param name="code" select="'MSF-003'" />
-						<xsl:with-param name="context" select="." />
-					</xsl:call-template>
-				</xsl:if>
-			</xsl:otherwise>
-		</xsl:choose>
+		<xsl:variable name="date" select="ToDt" />
+		<xsl:variable name="monthadded" select="date:add($date, 'P1M')" />
+		<xsl:variable name="firstofnext"
+			select="concat(date:year($monthadded),'-',str:align(date:month-in-year($monthadded),'00', 'right'),'-01')" />
+		<xsl:variable name="lastofmonth" select="date:add($firstofnext,'-P1D')" />
+		
+		<xsl:if test="ToDt != $lastofmonth">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-002'" />
+				<xsl:with-param name="context" select="ToDt" />
+			</xsl:call-template>
+		</xsl:if>
+		
+		<xsl:if test="date:year(ToDt) != date:year(FrDt) or date:month-in-year(ToDt) != date:month-in-year(FrDt)">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-003'" />
+				<xsl:with-param name="context" select="ToDt|FrDt" />
+			</xsl:call-template>
+		</xsl:if>
 	</xsl:template>
 
 	<!-- MSF-004 requires filename -->
