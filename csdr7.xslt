@@ -84,14 +84,14 @@
 		<xsl:variable name="firstofnext"
 			select="concat(date:year($monthadded),'-',str:align(date:month-in-year($monthadded),'00', 'right'),'-01')" />
 		<xsl:variable name="lastofmonth" select="date:add($firstofnext,'-P1D')" />
-		
+
 		<xsl:if test="ToDt != $lastofmonth">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-002'" />
 				<xsl:with-param name="context" select="ToDt" />
 			</xsl:call-template>
 		</xsl:if>
-		
+
 		<xsl:if test="date:year(ToDt) != date:year(FrDt) or date:month-in-year(ToDt) != date:month-in-year(FrDt)">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-003'" />
@@ -100,11 +100,22 @@
 		</xsl:if>
 	</xsl:template>
 
+	<xsl:template match="SctiesSttlmSys">
+		<xsl:if test="not(my:ISO17442(LEI))">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-006'" />
+				<xsl:with-param
+					name="context"
+					select="LEI" />
+			</xsl:call-template>
+		</xsl:if>
+	</xsl:template>
+
 	<!-- MSF-004 requires filename -->
 
 	<!-- MSF-005 requires lookup -->
-
-	<!-- MSF-006 requires LEI check -->
 
 	<!-- MSF-007 requires lookup -->
 
@@ -143,7 +154,42 @@
 
 	<!-- MSF-015 requires LEI check -->
 
+	<xsl:template match="PtcptInFail/*/LEI">
+		<xsl:variable
+			name="lei"
+			select="." />
+
+		<xsl:if test="not(my:ISO17442($lei))">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-015'" />
+				<xsl:with-param
+					name="context"
+					select="." />
+			</xsl:call-template>
+		</xsl:if>
+	</xsl:template>
+
 	<!-- MSF-016 requires lookup -->
+
+	<xsl:template match="PtcptInFail/HghstInVol">
+		<xsl:variable
+			name="lei"
+			select="LEI" />
+		<xsl:if test="count(../HghstInVol[LEI = $lei]) &gt; 1">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-017'" />
+				<xsl:with-param
+					name="context"
+					select="LEI|Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
+	</xsl:template>
+
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->

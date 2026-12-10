@@ -27,4 +27,18 @@
 		<error_message>The SSS ID provided in the header is not the same as the one provided in the filename.</error_message>
 		<record_identifier>No</record_identifier>
 	</rule>
+	<rule>
+		<number>0.6</number>
+		<control>The &lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must be validated against the ISO 17442.</control>
+		<error_code>MSF-006</error_code>
+		<error_message>The Securities Settlement System LEI code is not a valid ISO 17442 code.</error_message>
+		<record_identifier>No</record_identifier>
+	</rule>
+	<rule>
+		<number>1.1</number>
+		<control>The sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; value and &lt;MnthlyAggt&lt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; value must result to the value of &lt;MnthlyAgg&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-011</error_code>
+		<error_message>The sum of the Total Settled and Failed Volume values, of the Monthly Aggregates block, does not result to the value of the Total Volume.</error_message>
+		<record_identifier>No</record_identifier>
+	</rule>
 </validation_rules>
