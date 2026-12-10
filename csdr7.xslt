@@ -1,9 +1,12 @@
 <xsl:transform version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-	xmlns:exsl="http://exslt.org/common" xmlns:func="http://exslt.org/functions"
-	xmlns:str="http://exslt.org/strings" xmlns:my="http://example.org/my"
+	xmlns:exsl="http://exslt.org/common"
+	xmlns:func="http://exslt.org/functions"
+	xmlns:str="http://exslt.org/strings"
+	xmlns:my="http://example.org/my"
 	xmlns:date="http://exslt.org/dates-and-times"
+	xmlns:math="http://exslt.org/math"
 	exclude-result-prefixes="my"
-	extension-element-prefixes="func str exsl date">
+	extension-element-prefixes="func str exsl date math">
 
 	<xsl:output indent="yes" method="xml" />
 	<xsl:variable name="eeacountrycodes" select="document('lookup/eea-countries.xml')/codes/code" />
@@ -232,16 +235,35 @@
 			</xsl:call-template>
 		</xsl:if>
 
-		<xsl:if test="count(../HghstInVol[Rank = ./Rank]) &gt; 1">
+	</xsl:template>
+
+	<xsl:template match="PtcptInFail">
+		<xsl:variable name="ranks" select="HghstInVol/Rank" />
+		<xsl:variable name="unique" select="$ranks[not(. = preceding::Rank)]" />
+
+		<xsl:if test="count($ranks) != count($unique)">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param
 					name="code"
 					select="'MSF-022'" />
 				<xsl:with-param
 					name="context"
-					select="Rank" />
+					select="$ranks" />
 			</xsl:call-template>
 		</xsl:if>
+
+		<xsl:if test="not(math:min($ranks) = 1 and count($ranks) = math:max($ranks) and count($ranks) = count($unique))">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-023'" />
+				<xsl:with-param
+					name="context"
+					select="$ranks" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:apply-templates />
 
 	</xsl:template>
 
