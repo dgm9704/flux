@@ -221,6 +221,17 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:if test="Aggt/Sttld/Val * 100 div Aggt/Ttl/Val != Aggt/FaildRate/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-021'" />
+				<xsl:with-param
+					name="context"
+					select="Aggt/Sttld/Val|Aggt/Ttl/Val|Aggt/FaildRate/Val|Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
 	</xsl:template>
 
 
