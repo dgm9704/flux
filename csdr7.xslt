@@ -232,6 +232,17 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:if test="count(../HghstInVol[Rank = ./Rank]) &gt; 1">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-022'" />
+				<xsl:with-param
+					name="context"
+					select="Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
 	</xsl:template>
 
 
