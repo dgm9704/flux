@@ -284,14 +284,14 @@
 			</xsl:for-each>
 		</xsl:variable>
 
-		<xsl:if test="contains($MSF-023, 'true')">
+		<xsl:if test="contains($MSF-032, 'true')">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param
 					name="code"
 					select="'MSF-032'" />
 				<xsl:with-param
 					name="context"
-					select="HghstInVol/Rank" />
+					select="HghstInVal/Rank" />
 			</xsl:call-template>
 		</xsl:if>
 
