@@ -10,6 +10,18 @@
 - The output is very rudimentary for now. After all the rules are implemented, the output can be polished.
 - XSLT (and XPATH, XQUERY) version used is 1.0, as this provides best tooling support. Some functionality will be missing because of this.
 
+
+## Implementation status
+
+| reporting | status | 
+| --------- | ------ |  
+| AIFMD     | 🟩     |
+| CSDR9     | 🟩     |
+| CSDR7     | 🟨     |
+| MMF       | 🟥     |
+| ESEF      | 🟥     |
+
+
 ## Specifications
 
 ### AIFMD
