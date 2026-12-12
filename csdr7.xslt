@@ -285,6 +285,27 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:variable name="MSF-025">
+			<xsl:if test="count(HghstInVol) &gt; 10">
+				<xsl:variable name="entry10" select="HghstInVol[Rank = 10]/Aggt/FaildRate/Vol" />
+				<xsl:for-each select="HghstInVol[Rank &gt; 10]">
+					<xsl:if test="Aggt/FaildRate/Vol != $entry10">true</xsl:if>
+				</xsl:for-each>
+			</xsl:if>
+		</xsl:variable>
+
+		<xsl:if test="$MSF-025 != ''">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-025'" />
+				<xsl:with-param
+					name="context"
+					select="HghstInVol[Rank &gt; 9]/Rank|HghstInVol[Rank &gt; 9]/Aggt/FaildRate/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
+
 		<xsl:if test="count(HghstInVal/Rank) != count(HghstInVal/Rank[not(. = preceding::Rank)])">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param
@@ -317,9 +338,6 @@
 		<xsl:apply-templates />
 
 	</xsl:template>
-
-	<!-- MSF-024 sorting and comparing -->
-	<!-- MSF-025 sorting and comparing -->
 
 	<xsl:template match="PtcptInFail/HghstInVal">
 		<xsl:variable
