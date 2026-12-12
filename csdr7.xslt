@@ -266,6 +266,25 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:variable name="MSF-024">
+			<xsl:for-each select="HghstInVol">
+				<xsl:sort select="Aggt/FaildRate/Vol" data-type="number" order="descending" />
+				<xsl:sort select="LEI" data-type="text" />
+				<xsl:if test="Rank != position()">true</xsl:if>
+			</xsl:for-each>
+		</xsl:variable>
+
+		<xsl:if test="$MSF-024 != ''">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-024'" />
+				<xsl:with-param
+					name="context"
+					select="HghstInVol/Aggt/FaildRate/Vol|HghstInVol/LEI|HghstInVol/Rank" />
+			</xsl:call-template>
+		</xsl:if>
+
 		<xsl:if test="count(HghstInVal/Rank) != count(HghstInVal/Rank[not(. = preceding::Rank)])">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param
