@@ -437,12 +437,29 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:variable name="this" select="./Aggt" />
+
+		<xsl:for-each select="../HghstInVol[LEI = $lei]/Aggt">
+			<xsl:if test="not(
+				Sttld/Vol = $this/Sttld/Vol and 
+				Sttld/Val = $this/Sttld/Val and 
+				Faild/Vol = $this/Faild/Vol and 
+				Faild/Val = $this/Faild/Val and 
+				Ttl/Vol = $this/Ttl/Vol and 
+				Ttl/Val = $this/Ttl/Val and 
+				FaildRate/Vol = $this/FaildRate/Vol and 
+				FaildRate/Val = $this/FaildRate/Val)" />
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-035'" />
+				<xsl:with-param
+					name="context"
+					select="$lei|../LEI" />
+			</xsl:call-template>
+		</xsl:for-each>
+
 	</xsl:template>
-
-
-	<!-- MSF-033 sorting and comparing -->
-	<!-- MSF-034 sorting and comparing -->
-	<!-- MSF-035 sorting and comparing -->
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->

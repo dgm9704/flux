@@ -105,7 +105,7 @@
               <p:Val>600.0</p:Val>
             </p:Ttl>
             <p:FaildRate>
-              <p:Vol>500.0</p:Vol>
+              <p:Vol>50.0</p:Vol>
               <p:Val>50.0</p:Val>
             </p:FaildRate>
           </p:Aggt>
