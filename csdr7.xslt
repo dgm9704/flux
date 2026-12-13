@@ -119,15 +119,15 @@
 
 	<!-- MSF-004 requires filename -->
 
-	<!-- MSF-005 requires lookup -->
+	<!-- MSF-005 requires external information -->
 
-	<!-- MSF-007 requires lookup -->
+	<!-- MSF-007 requires external information -->
 
-	<!-- MSF-008 requires lookup -->
+	<!-- MSF-008 requires external information -->
 
-	<!-- MSF-009 requires lookup -->
+	<!-- MSF-009 requires external information -->
 
-	<!-- MSF-010 requires lookup -->
+	<!-- MSF-010 requires external information -->
 
 	<xsl:template match="MnthlyAggt/Ttl">
 		<xsl:if test="Sttld/Vol + Faild/Vol != Ttl/Vol ">
@@ -173,7 +173,7 @@
 		</xsl:if>
 	</xsl:template>
 
-	<!-- MSF-016 requires lookup -->
+	<!-- MSF-016 requires external information -->
 
 	<xsl:template match="PtcptInFail/HghstInVol">
 		<xsl:variable
@@ -462,7 +462,9 @@
 
 	</xsl:template>
 
-	<xsl:template match="FlsPerCcy/Ccy">
+	<!-- MSF-036 requires external information -->
+
+	<!-- <xsl:template match="FlsPerCcy/Ccy">
 		<xsl:variable
 			name="currency"
 			select="." />
@@ -478,8 +480,36 @@
 			</xsl:call-template>
 		</xsl:if>
 
-	</xsl:template>
+	</xsl:template> -->
 
+	<!-- MSF-037 seems weird? -->
+
+<xsl:template match="FlsPerCcy/Data">
+		<xsl:if test="Sttld/Vol + Faild/Vol != Ttl/Vol ">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-038'" />
+				<xsl:with-param name="context" select="Ttl/Vol|Sttld/Vol|Faild/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+		<xsl:if test="Faild/Vol * 100 div Ttl/Vol != FaildRate/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-039'" />
+				<xsl:with-param name="context" select="Faild/Vol|Ttl/Vol|FaildRate/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+		<!-- <xsl:if test="Sttld/Val + Faild/Val != Ttl/Val ">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-013'" />
+				<xsl:with-param name="context" select="Ttl/Val|Sttld/Val|Faild/Val" />
+			</xsl:call-template>
+		</xsl:if>
+		<xsl:if test="Faild/Val * 100 div Ttl/Val != FaildRate/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-014'" />
+				<xsl:with-param name="context" select="Faild/Val|Ttl/Val|FaildRate/Val" />
+			</xsl:call-template>
+		</xsl:if> -->
+	</xsl:template>
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
