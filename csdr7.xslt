@@ -354,6 +354,26 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:variable name="MSF-034">
+			<xsl:if test="count(HghstInVal) &gt; 10">
+				<xsl:variable name="entry10" select="HghstInVal[Rank = 10]/Aggt/FaildRate/Val" />
+				<xsl:for-each select="HghstInVal[Rank &gt; 10]">
+					<xsl:if test="Aggt/FaildRate/Val != $entry10">true</xsl:if>
+				</xsl:for-each>
+			</xsl:if>
+		</xsl:variable>
+
+		<xsl:if test="$MSF-034 != ''">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-034'" />
+				<xsl:with-param
+					name="context"
+					select="HghstInVal[Rank &gt; 9]/Rank|HghstInVal[Rank &gt; 9]/Aggt/FaildRate/Val" />
+			</xsl:call-template>
+		</xsl:if>
+
 		<xsl:apply-templates />
 
 	</xsl:template>
