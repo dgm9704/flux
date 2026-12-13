@@ -11,6 +11,7 @@
 	<xsl:output indent="yes" method="xml" />
 	<xsl:variable name="eeacountrycodes" select="document('lookup/eea-countries.xml')/codes/code" />
 	<xsl:variable name="countrycodes" select="document('lookup/iso-3166-1.xml')/codes/code" />
+	<xsl:variable name="currencycodes" select="document('lookup/iso-4217.xml')/codes/code" />
 	<xsl:include href="common.xslt" />
 
 	<xsl:variable name="csdr7validations" select="document('lookup/csdr7-validations.xml')" />
@@ -460,6 +461,25 @@
 		</xsl:for-each>
 
 	</xsl:template>
+
+	<xsl:template match="FlsPerCcy/Ccy">
+		<xsl:variable
+			name="currency"
+			select="." />
+
+		<xsl:if test="not($currencycodes[. = $currency])">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-036'" />
+				<xsl:with-param
+					name="context"
+					select="$currency" />
+			</xsl:call-template>
+		</xsl:if>
+
+	</xsl:template>
+
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
