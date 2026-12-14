@@ -611,6 +611,21 @@
 
 	</xsl:template>
 
+	<xsl:template match="SctiesInFail/HghstInVol">
+		<xsl:variable
+			name="isin"
+			select="FinInstrmId/ISIN" />
+		<xsl:if test="count(../HghstInVol/FinInstrmId[ISIN = $isin]) &gt; 1">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-055'" />
+				<xsl:with-param
+					name="context"
+					select="$isin" />
+			</xsl:call-template>
+		</xsl:if>
+	</xsl:template>
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
