@@ -527,24 +527,6 @@
 
 	<!-- MSF-036 requires external information -->
 
-	<!-- <xsl:template match="FlsPerCcy/Ccy">
-		<xsl:variable
-			name="currency"
-			select="." />
-
-		<xsl:if test="not($currencycodes[. = $currency])">
-			<xsl:call-template name="CSDR7Error">
-				<xsl:with-param
-					name="code"
-					select="'MSF-036'" />
-				<xsl:with-param
-					name="context"
-					select="$currency" />
-			</xsl:call-template>
-		</xsl:if>
-
-	</xsl:template> -->
-
 	<!-- MSF-037 seems weird? -->
 
 	<xsl:template match="FlsPerCcy/Data">
@@ -608,6 +590,29 @@
 
 
 		<xsl:apply-templates />
+
+	</xsl:template>
+
+	<xsl:template match="SctiesInFail">
+		<xsl:variable name="MSF-056">
+			<xsl:for-each select="HghstInVol/Rank">
+				<xsl:sort select="." data-type="number" />
+				<xsl:if test=". != position()">true</xsl:if>
+			</xsl:for-each>
+		</xsl:variable>
+
+		<xsl:if test="contains($MSF-056, 'true')">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-056'" />
+				<xsl:with-param
+					name="context"
+					select="HghstInVol/Rank" />
+			</xsl:call-template>
+
+			<xsl:apply-templates />
+		</xsl:if>
 
 	</xsl:template>
 
