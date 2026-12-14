@@ -129,6 +129,20 @@
 
 	<!-- MSF-010 requires external information -->
 
+
+	<xsl:template match="MnthlyAggt">
+
+		<xsl:if test="Ttl/Sttld/Vol != sum(FlsPerCcy/Data/Sttld/Vol)">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-040'" />
+				<xsl:with-param name="context" select="Ttl/Sttld/Vol|FlsPerCcy/Data/Sttld/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:apply-templates />
+
+	</xsl:template>
+
 	<xsl:template match="MnthlyAggt/Ttl">
 		<xsl:if test="Sttld/Vol + Faild/Vol != Ttl/Vol ">
 			<xsl:call-template name="CSDR7Error">
@@ -484,7 +498,7 @@
 
 	<!-- MSF-037 seems weird? -->
 
-<xsl:template match="FlsPerCcy/Data">
+	<xsl:template match="FlsPerCcy/Data">
 		<xsl:if test="Sttld/Vol + Faild/Vol != Ttl/Vol ">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-038'" />
