@@ -153,6 +153,13 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:if test="Ttl/Faild/Val != sum(FlsPerCcy/Data/Faild/Val)">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-045'" />
+				<xsl:with-param name="context" select="Ttl/Faild/Val|FlsPerCcy/Data/Faild/Val" />
+			</xsl:call-template>
+		</xsl:if>
+
 		<xsl:apply-templates />
 
 	</xsl:template>
