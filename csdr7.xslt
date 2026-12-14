@@ -594,6 +594,7 @@
 	</xsl:template>
 
 	<xsl:template match="SctiesInFail">
+
 		<xsl:variable name="MSF-056">
 			<xsl:for-each select="HghstInVol/Rank">
 				<xsl:sort select="." data-type="number" />
@@ -611,8 +612,29 @@
 					select="HghstInVol/Rank" />
 			</xsl:call-template>
 
-			<xsl:apply-templates />
 		</xsl:if>
+
+		<xsl:variable name="MSF-058">
+			<xsl:for-each select="HghstInVal/Rank">
+				<xsl:sort select="." data-type="number" />
+				<xsl:if test=". != position()">true</xsl:if>
+			</xsl:for-each>
+		</xsl:variable>
+
+		<xsl:if test="contains($MSF-058, 'true')">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-058'" />
+				<xsl:with-param
+					name="context"
+					select="HghstInVal/Rank" />
+			</xsl:call-template>
+
+		</xsl:if>
+
+
+		<xsl:apply-templates />
 
 	</xsl:template>
 
@@ -625,6 +647,22 @@
 				<xsl:with-param
 					name="code"
 					select="'MSF-055'" />
+				<xsl:with-param
+					name="context"
+					select="$isin" />
+			</xsl:call-template>
+		</xsl:if>
+	</xsl:template>
+
+	<xsl:template match="SctiesInFail/HghstInVal">
+		<xsl:variable
+			name="isin"
+			select="FinInstrmId/ISIN" />
+		<xsl:if test="count(../HghstInVal/FinInstrmId[ISIN = $isin]) &gt; 1">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'MSF-057'" />
 				<xsl:with-param
 					name="context"
 					select="$isin" />
