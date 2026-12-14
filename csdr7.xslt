@@ -585,6 +585,14 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:if test="Faild/Val * 100 div Ttl/Val != FaildRate/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-052'" />
+				<xsl:with-param name="context" select="Faild/Val|Ttl/Val|FaildRate/Val" />
+			</xsl:call-template>
+		</xsl:if>
+
+
 		<xsl:apply-templates />
 
 	</xsl:template>
