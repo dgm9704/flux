@@ -780,7 +780,14 @@
 		<xsl:if test="FaildScties/Data/Sttld/Vol + FaildCsh/Data/Faild/Vol + FaildCsh/Data/Faild/Vol != FaildCsh/Data/Ttl/Vol">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-074'" />
-				<xsl:with-param name="context" select="FaildScties/Data/Sttld/Vol|FaildCsh/Data/Faild/Vol|FaildCsh/Data/Faild/Vol|FaildCsh/Data/Ttl/Vol" />
+				<xsl:with-param name="context" select="FaildScties/Data/Sttld/Vol | FaildCsh/Data/Faild/Vol | FaildCsh/Data/Faild/Vol | FaildCsh/Data/Ttl/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="FaildScties/Data/Sttld/Val + FaildCsh/Data/Faild/Val + FaildCsh/Data/Faild/Val != FaildScties/Data/Ttl/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-076'" />
+				<xsl:with-param name="context" select="FaildScties/Data/Sttld/Val | FaildCsh/Data/Faild/Val | FaildCsh/Data/Faild/Val | FaildScties/Data/Ttl/Val" />
 			</xsl:call-template>
 		</xsl:if>
 
