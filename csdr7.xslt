@@ -743,6 +743,40 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:apply-templates />
+
+	</xsl:template>
+
+	<xsl:template match="DalyData//Data[FaildScties]">
+
+		<xsl:if test="FaildScties/Data/Sttld/Vol != FaildCsh/Data/Sttld/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-069'" />
+				<xsl:with-param name="context" select="FaildScties/Data/Sttld/Vol|FaildCsh/Data/Sttld/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="FaildScties/Data/Sttld/Val != FaildCsh/Data/Sttld/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-070'" />
+				<xsl:with-param name="context" select="FaildScties/Data/Sttld/Val|FaildCsh/Data/Sttld/Val" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="FaildScties/Data/Ttl/Vol != FaildCsh/Data/Ttl/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-071'" />
+				<xsl:with-param name="context" select="FaildScties/Data/Ttl/Vol|FaildCsh/Data/Ttl/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="FaildScties/Data/Ttl/Val != FaildCsh/Data/Ttl/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-072'" />
+				<xsl:with-param name="context" select="FaildScties/Data/Ttl/Val|FaildCsh/Data/Ttl/Val" />
+			</xsl:call-template>
+		</xsl:if>
+
 	</xsl:template>
 
 	<xsl:template match="text()|@*">
