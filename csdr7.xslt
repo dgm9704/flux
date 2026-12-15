@@ -798,6 +798,12 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:if test="FaildCsh/Data/Sttld/Val + FaildCsh/Data/Faild/Val + FaildScties/Data/Faild/Val != FaildCsh/Data/Ttl/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-080'" />
+				<xsl:with-param name="context" select="FaildCsh/Data/Sttld/Val | FaildCsh/Data/Faild/Val | FaildScties/Data/Faild/Val | FaildCsh/Data/Ttl/Val" />
+			</xsl:call-template>
+		</xsl:if>
 
 		<xsl:apply-templates />
 
@@ -820,6 +826,25 @@
 		</xsl:if>
 
 	</xsl:template>
+
+	<xsl:template match="FaildCsh/Data">
+
+		<xsl:if test="Faild/Vol * 100 div Ttl/Vol != FaildRate/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-079'" />
+				<xsl:with-param name="context" select="Faild/Vol | Ttl/Vol | FaildRate/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="Faild/Val * 100 div Ttl/Val != FaildRate/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-081'" />
+				<xsl:with-param name="context" select="Faild/Val | Ttl/Val | FaildRate/Val" />
+			</xsl:call-template>
+		</xsl:if>
+
+	</xsl:template>
+
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
