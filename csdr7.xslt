@@ -102,6 +102,7 @@
 				<xsl:with-param name="context" select="ToDt|FrDt" />
 			</xsl:call-template>
 		</xsl:if>
+
 	</xsl:template>
 
 	<xsl:template match="SctiesSttlmSys">
@@ -728,6 +729,19 @@
 		</xsl:if>
 
 		<xsl:apply-templates />
+
+	</xsl:template>
+
+	<xsl:template match="DalyData">
+		<xsl:variable name="date" select="translate(RptgDt, '-', '')" />
+		<xsl:variable name="from" select="translate(../RptHdr/RptgPrd/FrDt, '-', '')" />
+		<xsl:variable name="to" select="translate(../RptHdr/RptgPrd/ToDt, '-', '')" />
+		<xsl:if test="($date &lt; $from) or ($date &gt; $to)">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-068'" />
+				<xsl:with-param name="context" select="RptgDt|../RptHdr/RptgPrd/FrDt|../RptHdr/RptgPrd/ToDt" />
+			</xsl:call-template>
+		</xsl:if>
 
 	</xsl:template>
 
