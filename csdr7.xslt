@@ -846,14 +846,28 @@
 	</xsl:template>
 
 	<xsl:template match="SttlmFlsMnthlyRpt">
-		<xsl:variable name="sum" select="sum(DalyData//Faild/Vol)" />
-		<xsl:message> sum=[<xsl:value-of select="$sum" />]</xsl:message>
-		<xsl:if test="$sum != MnthlyAggt/Ttl/Faild/Vol">
+
+		<xsl:if test="sum(DalyData//Faild/Vol) != MnthlyAggt/Ttl/Faild/Vol">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-082'" />
-				<xsl:with-param name="context" select="exsl:node-set($sum) | MnthlyAggt/Ttl/Faild/Vol" />
+				<xsl:with-param name="context" select="exsl:node-set(sum(DalyData//Faild/Vol)) | MnthlyAggt/Ttl/Faild/Vol" />
 			</xsl:call-template>
 		</xsl:if>
+
+		<xsl:if test="sum(DalyData//FaildScties/Data/Sttld/Vol) != MnthlyAggt/Ttl/Sttld/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-083'" />
+				<xsl:with-param name="context" select="exsl:node-set(sum(DalyData//FaildScties/Data/Sttld/Vol)) | MnthlyAggt/Ttl/Sttld/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="sum(DalyData//FaildCsh/Data/Sttld/Vol) != MnthlyAggt/Ttl/Sttld/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-083'" />
+				<xsl:with-param name="context" select="exsl:node-set(sum(DalyData//FaildCsh/Data/Sttld/Vol)) | MnthlyAggt/Ttl/Sttld/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
 
 		<xsl:apply-templates />
 
