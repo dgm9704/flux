@@ -791,6 +791,14 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:if test="FaildCsh/Data/Sttld/Vol + FaildCsh/Data/Faild/Vol + FaildScties/Data/Faild/Vol != FaildCsh/Data/Ttl/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-078'" />
+				<xsl:with-param name="context" select="FaildCsh/Data/Sttld/Vol | FaildCsh/Data/Faild/Vol | FaildScties/Data/Faild/Vol | FaildCsh/Data/Ttl/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
+
 		<xsl:apply-templates />
 
 	</xsl:template>
