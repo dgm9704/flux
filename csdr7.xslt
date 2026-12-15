@@ -796,12 +796,21 @@
 	</xsl:template>
 
 	<xsl:template match="FaildScties/Data">
+
 		<xsl:if test="Faild/Vol * 100 div Ttl/Vol != FaildRate/Vol">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-075'" />
 				<xsl:with-param name="context" select="Faild/Vol | Ttl/Vol | FaildRate/Vol" />
 			</xsl:call-template>
 		</xsl:if>
+
+		<xsl:if test="Faild/Val * 100 div Ttl/Val != FaildRate/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-077'" />
+				<xsl:with-param name="context" select="Faild/Val | Ttl/Val | FaildRate/Val" />
+			</xsl:call-template>
+		</xsl:if>
+
 	</xsl:template>
 
 	<xsl:template match="text()|@*">
