@@ -784,13 +784,17 @@
 			</xsl:call-template>
 		</xsl:if>
 
-		<xsl:if test="FaildScties/Data/Faild/Vol * 100 div FaildScties/Data/Ttl/Vol != FaildScties/Data/FaildRate/Vol">
+		<xsl:apply-templates />
+
+	</xsl:template>
+
+	<xsl:template match="FaildScties/Data">
+		<xsl:if test="Faild/Vol * 100 div Ttl/Vol != FaildRate/Vol">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-075'" />
-				<xsl:with-param name="context" select="FaildScties/Data/Faild/Vol | FaildScties/Data/Ttl/Vol | FaildScties/Data/FaildRate/Vol" />
+				<xsl:with-param name="context" select="Faild/Vol | Ttl/Vol | FaildRate/Vol" />
 			</xsl:call-template>
 		</xsl:if>
-
 	</xsl:template>
 
 	<xsl:template match="text()|@*">
