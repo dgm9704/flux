@@ -889,10 +889,35 @@
 			</xsl:call-template>
 		</xsl:if>
 
+
+		<xsl:variable name="root" select="." />
+		<xsl:for-each select="DalyData/DalyRcrd/*">
+			<xsl:variable name="instrument" select="name()" />
+			<xsl:variable name="sum" select="sum(.//FaildScties/Data/Sttld/Vol)" />
+			<xsl:variable name="total" select="$root/MnthlyAggt/FlsPerFinInstrmTp/*[name() = $instrument]/Data/Sttld/Vol" />
+			<xsl:if test="$sum != $total">
+				<xsl:call-template name="CSDR7Error">
+					<xsl:with-param name="code" select="'MSF-086'" />
+					<xsl:with-param name="context" select="exsl:node-set($sum) | $total" />
+				</xsl:call-template>
+			</xsl:if>
+		</xsl:for-each>
+
+		<xsl:for-each select="DalyData/DalyRcrd/*">
+			<xsl:variable name="instrument" select="name()" />
+			<xsl:variable name="sum" select="sum(.//FaildCsh/Data/Sttld/Vol)" />
+			<xsl:variable name="total" select="$root/MnthlyAggt/FlsPerFinInstrmTp/*[name() = $instrument]/Data/Sttld/Vol" />
+			<xsl:if test="$sum != $total">
+				<xsl:call-template name="CSDR7Error">
+					<xsl:with-param name="code" select="'MSF-086'" />
+					<xsl:with-param name="context" select="exsl:node-set($sum) | $total" />
+				</xsl:call-template>
+			</xsl:if>
+		</xsl:for-each>
+
 		<xsl:apply-templates />
 
 	</xsl:template>
-
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
