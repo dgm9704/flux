@@ -868,6 +868,12 @@
 			</xsl:call-template>
 		</xsl:if>
 
+		<xsl:if test="sum(DalyData//Faild/Val) != MnthlyAggt/Ttl/Faild/Val">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'MSF-084'" />
+				<xsl:with-param name="context" select="exsl:node-set(sum(DalyData//Faild/Val)) | MnthlyAggt/Ttl/Faild/Val" />
+			</xsl:call-template>
+		</xsl:if>
 
 		<xsl:apply-templates />
 
