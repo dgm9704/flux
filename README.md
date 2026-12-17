@@ -15,11 +15,11 @@
 
 | reporting | status | 
 | --------- | ------ |  
-| AIFMD     | 🟩     |
-| CSDR9     | 🟩     |
-| CSDR7     | 🟥     |
-| MMF       | 🟥     |
-| ESEF      | 🟥     |
+| AIFMD     |  🟢    |
+| CSDR9     |  🟢    |
+| CSDR7     |  🟡    |
+| MMF       |  🔴    |
+| ESEF      |  🔴    |
 
 
 ## Specifications
