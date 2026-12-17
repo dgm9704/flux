@@ -962,9 +962,22 @@
 			</xsl:if>
 		</xsl:for-each>
 
+		<xsl:for-each select="DalyData/DalyRcrd/*/Data/*">
+			<xsl:variable name="transactiontype" select="name()" />
+			<xsl:variable name="sum" select="sum(.//FaildScties/Data/Sttld/Vol)" />
+			<xsl:variable name="total" select="$root/MnthlyAggt/FlsPerTxTp/*[name() = $transactiontype]/Data/Sttld/Vol" />
+			<xsl:if test="$sum != $total">
+				<xsl:call-template name="CSDR7Error">
+					<xsl:with-param name="code" select="'MSF-090'" />
+					<xsl:with-param name="context" select="exsl:node-set($sum) | $total" />
+				</xsl:call-template>
+			</xsl:if>
+		</xsl:for-each>
+
 		<xsl:apply-templates />
 
 	</xsl:template>
+
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
