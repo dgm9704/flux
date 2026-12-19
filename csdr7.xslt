@@ -75,7 +75,7 @@
 		</result>
 	</xsl:template>
 
-	<xsl:template match="RptgPrd">
+	<xsl:template match="SttlmFlsMnthlyRpt/RptHdr/RptgPrd">
 		<xsl:if test="date:day-in-month(FrDt) != 1">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param name="code" select="'MSF-001'" />
@@ -125,7 +125,7 @@
 
 	</xsl:template>
 
-	<xsl:template match="SctiesSttlmSys">
+	<xsl:template match="SttlmFlsMnthlyRpt/RptHdr/SctiesSttlmSys">
 		<xsl:if test="not(my:ISO17442(LEI))">
 			<xsl:call-template name="CSDR7Error">
 				<xsl:with-param
@@ -1054,6 +1054,44 @@
 
 	<!-- MSF-097 requires external information -->
 
+	<xsl:template match="SttlmFlsAnlRpt/RptHdr/RptgPrd">
+
+		<xsl:if test="date:day-in-month(FrDt) != 1 or date:month-in-year(FrDt) != 1">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'ASF-001'" />
+				<xsl:with-param name="context" select="FrDt" />
+			</xsl:call-template>
+		</xsl:if>
+
+		<xsl:if test="date:day-in-month(ToDt) != 31 or date:month-in-year(ToDt) != 12">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'ASF-002'" />
+				<xsl:with-param name="context" select="FrDt" />
+			</xsl:call-template>
+		</xsl:if>
+	</xsl:template>
+
+	<!-- ASF-003 requires filename -->
+	<!-- ASF-004 requires external information -->
+
+	<xsl:template match="SttlmFlsAnlRpt/RptHdr/SctiesSttlmSys">
+		<xsl:if test="not(my:ISO17442(LEI))">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'ASF-005'" />
+				<xsl:with-param
+					name="context"
+					select="LEI" />
+			</xsl:call-template>
+		</xsl:if>
+	</xsl:template>
+
+	<!-- ASF-006 requires external information -->
+	<!-- ASF-007 requires external information -->
+	<!-- ASF-008 requires external information -->
+	<!-- ASF-009 requires external information -->
+	<!-- ASF-010 requires external information -->
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
