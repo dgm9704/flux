@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<BizData xmlns="urn:iso:std:iso:20022:tech:xsd:head.003.001.01" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:head.003.001.01 schema.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<BizData xmlns="urn:iso:std:iso:20022:tech:xsd:head.003.001.01" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:head.003.001.01 ../schema/head.003.001.01.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 <!--Sample file containing a MMF report on national code <TEST20200911-00000001> for reporting period Q1 to Q4 2020.
 The MMF report contains the block of elements on quantitative information <QttvData> and on LVNAV specific events <LwVoltlyNetAsstValRptData>.  -->
 	<Hdr>
-		<AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.01" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:head.001.001.01 schema.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+		<AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.01" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:head.001.001.01 ../schema/head.001.001.01.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 			<Fr>
 				<OrgId>
 					<Id>
@@ -33,7 +33,7 @@ The MMF report contains the block of elements on quantitative information <QttvD
 	</Hdr>
 	<Pyld>
 		<Document xmlns="urn:iso:std:iso:20022:tech:xsd:DRAFT6auth.093.001.01" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:DRAFT6auth.093.001.01
- schema.xsd">
+ ../schema/auth.093.001.01.xsd">
 			<MnyMktFndRpt>
 				<FndRpt>
 					<Upd>

@@ -4,7 +4,7 @@
 MMF report does not contain quantitative information and <DataSetActn>NOTX</DataSetActn> is reported.
 -->
 	<Hdr>
-		<AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.01" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:head.001.001.01 schema.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+		<AppHdr xmlns="urn:iso:std:iso:20022:tech:xsd:head.001.001.01" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:head.001.001.01 ../schema/head.001.001.01.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 			<Fr>
 				<OrgId>
 					<Id>
@@ -34,7 +34,7 @@ MMF report does not contain quantitative information and <DataSetActn>NOTX</Data
 	</Hdr>
 	<Pyld>
 		<Document xmlns="urn:iso:std:iso:20022:tech:xsd:DRAFT6auth.093.001.01" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:iso:std:iso:20022:tech:xsd:DRAFT6auth.093.001.01
- schema.xsd">
+ ../schema/auth.093.001.01.xsd">
 			<MnyMktFndRpt>
 				<FndRpt>
 				<Cxl>
