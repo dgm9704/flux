@@ -1079,6 +1079,16 @@
 				<xsl:with-param name="context" select=" exsl:node-set(substring(date:date(), 1, 10)) | FrDt | ToDt" />
 			</xsl:call-template>
 		</xsl:if>
+
+		<xsl:variable name="cutoffdate" select="date:date('2022-12-31')" />
+		<xsl:variable name="cutoff" select="translate($cutoffdate,'-','')" />
+		<xsl:if test="($to &lt; $cutoff)">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'ASF-020'" />
+				<xsl:with-param name="context" select="exsl:node-set($cutoffdate) | ToDt" />
+			</xsl:call-template>
+		</xsl:if>
+
 	</xsl:template>
 
 	<!-- ASF-003 requires filename -->

@@ -4,8 +4,8 @@
     <p:RptHdr>
       <p:CreDtTm>2022-01-05T12:00:00</p:CreDtTm>
       <p:RptgPrd>
-        <p:FrDt>2027-01-01</p:FrDt>
-        <p:ToDt>2027-12-31</p:ToDt>
+        <p:FrDt>2021-01-01</p:FrDt>
+        <p:ToDt>2021-12-31</p:ToDt>
       </p:RptgPrd>
       <p:Ccy>EUR</p:Ccy>
       <p:RptSts>NEWT</p:RptSts>
