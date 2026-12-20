@@ -1069,6 +1069,16 @@
 				<xsl:with-param name="context" select="FrDt" />
 			</xsl:call-template>
 		</xsl:if>
+
+		<xsl:variable name="current" select="translate(substring(date:date(), 1, 10), '-', '')" />
+		<xsl:variable name="from" select="translate(FrDt, '-', '')" />
+		<xsl:variable name="to" select="translate(ToDt, '-', '')" />
+		<xsl:if test="($from &gt; $current) or ($to &gt; $current)">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param name="code" select="'ASF-019'" />
+				<xsl:with-param name="context" select=" exsl:node-set(substring(date:date(), 1, 10)) | FrDt | ToDt" />
+			</xsl:call-template>
+		</xsl:if>
 	</xsl:template>
 
 	<!-- ASF-003 requires filename -->
@@ -1140,6 +1150,12 @@
 		</xsl:if>
 
 	</xsl:template>
+
+	<!-- ASF-015 requires filename -->
+	<!-- ASF-016 requires external information -->
+	<!-- ASF-017 requires external information -->
+	<!-- ASF-018 requires external information -->
+
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
