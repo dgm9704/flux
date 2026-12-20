@@ -1093,6 +1093,21 @@
 	<!-- ASF-009 requires external information -->
 	<!-- ASF-010 requires external information -->
 
+	<xsl:template match="AnlAggt/Ttl">
+
+		<xsl:if test="Sttld/Vol + Faild/Vol != Ttl/Vol">
+			<xsl:call-template name="CSDR7Error">
+				<xsl:with-param
+					name="code"
+					select="'ASF-011'" />
+				<xsl:with-param
+					name="context"
+					select="Sttld/Vol | Faild/Vol | Ttl/Vol" />
+			</xsl:call-template>
+		</xsl:if>
+
+	</xsl:template>
+
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
 	</xsl:template>
