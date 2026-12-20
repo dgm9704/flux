@@ -1,10 +1,91 @@
 <validation_rules>
 	<rule>
+		<number>1</number>
+		<control>All files on CSDRS7 are compressed in zip format. When treating a file, the first step is the decompression of the zip file. This error is returned by the system if the file cannot be decompressed.</control>
+		<error_code>FIL-101</error_code>
+		<error_message>The file cannot be decompressed.</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
+		<number>2</number>
+		<control>Once the file is decompressed, CSDRS7 checks that the decompressed container zip file contains exactly one XML file. This error is returned by the system when no XML or more than one file is found.</control>
+		<error_code>FIL-102</error_code>
+		<error_message>The file contains no or more than 1 XML file.</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
+		<number>3</number>
+		<control>Once the file is decompressed and it is verified that exactly one XML file is submitted, CSDRS7 checks that the Sender code, the File type, the Recipient, the ID of the SSS, the Year, the Month (in case of MSFs) and the Version of the XML file and of the ZIP file are identical. This error is returned by the system when any of the aforementioned fields is not identical in the ZIP and XML filenames.</control>
+		<error_code>FIL-103</error_code>
+		<error_message>The name of the XML file is not consistent with the name of its container ZIP file.</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
+		<number>4</number>
+		<control>Validate that the Country code of the Filename is a valid ISO 3166 2-character EU Country code.</control>
+		<error_code>FIL-112</error_code>
+		<error_message>The Reporting Entity is not valid. Only valid Country codes are expected in the Filename.</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
+		<number>5</number>
+		<control>Validate that the filename complies with the file naming convention.</control>
+		<error_code>FIL-113</error_code>
+		<error_message>The file name does not comply with the file naming convention.</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
+		<number>6</number>
+		<control>Validate that the &lt;Sender&gt; part of the filename is the same as the sending CA country code of the header of the file</control>
+		<error_code>FIL-115</error_code>
+		<error_message>The Sender part of the filename [Sender] is not the same as the From element of the header of the file [From].</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
+		<number>7</number>
+		<control>Validate that the &lt;Sender&gt; is the right submitting entity for the CSD. The system should check that the country of the sender (identified as characters 4-5 of the filename) and the CSD LEI (the first 20 characters of Generic Code 1 of the filename) correspond to the “Country of jurisdiction (country where the CSD is established)” and “CSD LEI” of an entry in the CSD – SSS reference list maintained by ESMA.</control>
+		<error_code>FIL-120</error_code>
+		<error_message>The CSD [first 20 characters of GenericCode1] is not expected to be reported by [Sender]</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
+		<number>1</number>
+		<control>When a file is received, the system checks whether a file with the same filename has already been submitted to CSDRS7. The timestamp of the file should not be taken into account for this validation.</control>
+		<error_code>FIL-107</error_code>
+		<error_message>File &lt;Filename&gt; has already been submitted once</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
+		<number>2</number>
+		<control>The ISO 20022 Message Identifier must refer to the agreed schema used by the system.</control>
+		<error_code>FIL-104</error_code>
+		<error_message>The ISO 20022 Message Identifier is not valid.</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
+		<number>3</number>
+		<control>Validate that the file sent fits to the corresponding XML schema.</control>
+		<error_code>FIL-105</error_code>
+		<error_message>The file structure does not correspond to the XML schema</error_message>
+		<record_identifier></record_identifier>
+		<error_warning></error_warning>
+	</rule>
+	<rule>
 		<number>0.1</number>
 		<control>The &lt;RptgPrd&gt;.&lt;FrDt&gt; must be in the form YYYY-MM-01.</control>
 		<error_code>MSF-001</error_code>
 		<error_message>The Reporting From date is not valid.</error_message>
 		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
 	</rule>
 	<rule>
 		<number>0.2</number>
@@ -12,33 +93,967 @@
 		<error_code>MSF-002</error_code>
 		<error_message>The Reporting To date is not valid.</error_message>
 		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
 	</rule>
 	<rule>
 		<number>0.3</number>
 		<control>The &lt;RptgPrd&gt;.&lt;ToDt&gt; must be the last calendar day of the month that the report concenrs</control>
 		<error_code>MSF-003</error_code>
-		<error_message>The Reporting To date is not valid.</error_message>
+		<error_message>The Reporting To date is not the last calendar day of the month that the report concerns.</error_message>
 		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
 	</rule>
 	<rule>
 		<number>0.4</number>
-		<control>The &lt;SctiesSttlmSys&gt;.&lt;SysId&gt; must be identical to the 0.4 corresponding SSS ID contained in the filename of the report, as stored in the CSDR7 system.</control>
+		<control>The &lt;SctiesSttlmSys&gt;.&lt;SysId&gt; must be identical to the corresponding SSS ID contained in the filename of the report, as stored in the CSDR7 system.</control>
 		<error_code>MSF-004</error_code>
 		<error_message>The SSS ID provided in the header is not the same as the one provided in the filename.</error_message>
 		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.5</number>
+		<control>The combination of &lt;SctiesSttlmSys&gt;.&lt;SysId&gt; and &lt;SctiesSttlmSys&gt;.&lt;CtryOfJursdctn&gt; must be valid against the ESMA SSS- Country mapping configuration stored in the DB.</control>
+		<error_code>MSF-005</error_code>
+		<error_message>The combination of SSS ID and Country of Jurisdiction is not correct.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
 	</rule>
 	<rule>
 		<number>0.6</number>
-		<control>The &lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must be validated against the ISO 17442.</control>
+		<control>The &lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must be validated against the ISO 174428.</control>
 		<error_code>MSF-006</error_code>
 		<error_message>The Securities Settlement System LEI code is not a valid ISO 17442 code.</error_message>
 		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.7</number>
+		<control>The &lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must be a valid LEI code, as verified through a FIRDS lookup.</control>
+		<error_code>MSF-007</error_code>
+		<error_message>The Securities Settlement System LEI code is not a valid code acording to the GLEIF database.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.8</number>
+		<control>The &lt;SctiesSttlmSys&gt;.&lt;SysId&gt; and &lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must pair in the Securities Settlement Systems reference list stored in the CSDR7 system, as maintained by ESMA.</control>
+		<error_code>MSF-008</error_code>
+		<error_message>The combination of SSS ID and CSD LEI is not correct.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.9</number>
+		<control>The &lt;SctiesSttlmSys&gt;.&lt;CSDLglNm&gt; and &lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must pair in the CSD reference list stored in the CSDR7 system, as maintained by ESMA.</control>
+		<error_code>MSF-009</error_code>
+		<error_message>The combination of CSD name and LEI is not correct.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.1 0</number>
+		<control>The combination of &lt;SctiesSttlmSys&gt;.&lt;SysId&gt; and &lt;SctiesSttlmSys&gt;.&lt;SysNm&gt; must be valid against the ESMA SSS ID – SSS name mapping configuration stored in the DB.</control>
+		<error_code>MSF-010</error_code>
+		<error_message>The combination of SSS ID and SSS is not correct</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
 	</rule>
 	<rule>
 		<number>1.1</number>
-		<control>The sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; value and &lt;MnthlyAggt&lt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; value must result to the value of &lt;MnthlyAgg&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Vol&gt;</control>
+		<control>The sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; value and &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; value must result to the value of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt; .&lt;Vol&gt;</control>
 		<error_code>MSF-011</error_code>
 		<error_message>The sum of the Total Settled and Failed Volume values, of the Monthly Aggregates block, does not result to the value of the Total Volume.</error_message>
 		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
 	</rule>
+	<rule>
+		<number>1.2</number>
+		<control>The ratio of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; value over &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt; .&lt;Vol&gt; value must result to the value of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;FaildRate&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-012</error_code>
+		<error_message>The ratio of the Total Failed over Total Volume, of the Monthly Aggregates block, does not result to the value of the Failed Rate Volume.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>1.3</number>
+		<control>The sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Val&gt; value and &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; value must result to the value of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt; .&lt;Val&gt;</control>
+		<error_code>MSF-013</error_code>
+		<error_message>The sum of the Total Settled and Failed Value values, of the Monthly Aggregates block, does not result to the value of the Total Value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>1.4</number>
+		<control>The ratio of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; value over &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt; .&lt;Val&gt; value must result to the value of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;FaildRate&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-014</error_code>
+		<error_message>The ratio of the Total Failed over Total Value, of the Monthly Aggregates block, does not result to the value of the Failed Rate Value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.1</number>
+		<control>All LEIs contained in the &lt;PtcptInFail&gt; block must be validated against the ISO 17442.</control>
+		<error_code>MSF-015</error_code>
+		<error_message>At least one LEI of the Participants in Fail block is not valid according to the ISO 17442.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.2</number>
+		<control>All LEIs contained in the &lt;PtcptInFail&gt; block be valid LEI codes, as verified through a FIRDS lookup.</control>
+		<error_code>MSF-016</error_code>
+		<error_message>At least one LEI of the Participants in Fail block is not valid according to the GLEIF database.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.3</number>
+		<control>There cannot be two or more &lt;PtcptInFail&gt;.&lt;HghstInVol&gt; entries having the same &lt;LEI&gt; value.</control>
+		<error_code>MSF-017</error_code>
+		<error_message>At least two entries in the Participants in Fail Highest Volume have the same LEI [&lt;PtcptInFail&gt;.&lt;HghstInVol&gt;.&lt;LEI&gt;].</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.4</number>
+		<control>For all &lt;PtcptInFail&gt;.&lt;HghstInVol&gt;.&lt;Aggt&gt; entries, the sum of &lt;Sttld&gt;.&lt;Vol&gt; value and &lt;Faild&gt;.&lt;Vol&gt; value must result to the value of &lt;Ttl&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-018</error_code>
+		<error_message>The sum of the Total Settled and Failed Volume values, of the Participants in Fail, for the Highest in Volume block, does not result to the value of the Total Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.5</number>
+		<control>For all &lt;PtcptInFail&gt;.&lt;HghstInVol&gt;.&lt;Aggt&gt; entries, the ratio of &lt;Sttld&gt;.&lt;Vol&gt; value over &lt;Ttl&gt;.&lt;Vol&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-019</error_code>
+		<error_message>The ratio of the Total Failed over Total Volumes, of the Participants in Fail, for the Highest in Volume block, does not result to the value of the Failed Rate Volumes.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.6</number>
+		<control>For all &lt;PtcptInFail&gt;.&lt;HghstInVol&gt;.&lt;Aggt&gt; entries, the sum of &lt;Sttld&gt;.&lt;Val&gt; value and &lt;Faild&gt;.&lt;Val&gt; value must result to the value of &lt;Ttl&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-020</error_code>
+		<error_message>The sum of the Total Settled and Failed Value values, of the Participants in Fail, for the Highest in Volume block, does not result to the value of the Total Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.7</number>
+		<control>For all &lt;PtcptInFail&gt;.&lt;HghstInVol&gt;.&lt;Aggt&gt; entries, the ratio of &lt;Sttld&gt;.&lt;Val&gt; value over &lt;Ttl&gt;.&lt;Val&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-021</error_code>
+		<error_message>The ratio of the Total Failed over Total Value, of the Participants in Fail, for the Highest in Volume block, does not result to the value of the Failed Rate Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.8</number>
+		<control>There must not be two or more &lt;PtcptInFail&gt;.&lt;HghstInVol&gt; entries having the same &lt;Rank&gt; value.</control>
+		<error_code>MSF-022</error_code>
+		<error_message>At least two entries of the Participants in Fail, for the Highest in Volume block, share the same Rank value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.9</number>
+		<control>When all &lt;Rank&gt; values of all &lt;PtcptInFail&gt;.&lt;HghstInVol&gt; entries are sorted in ascending order must result to a list of sequential numbers, starting from 1 and increasing by 1.</control>
+		<error_code>MSF-023</error_code>
+		<error_message>The ascending list of Ranks in the Participants in Fail, for the Highest in Volume block, is not a list of sequential numbers.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.10</number>
+		<control>Ranking all &lt;PtcptInFail&gt;.&lt;HghstInVol&gt; entries by descending order based on the &lt;FaildRate&gt;.&lt;Vοl&gt; and ranking all same entries by ascending order based &lt;Rnk&gt; must result to the same order. Notes: - If two or more entries have the same &lt;FaildRate&gt;.&lt;Vol&gt; value, these entries should be further ordered by &lt;LEI&gt; in ascending order</control>
+		<error_code>MSF-024</error_code>
+		<error_message>The ranked Failed Rate values of the Participants in Fail, for the Highest in Volume block, do not follow the same order as the Rank values.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.11</number>
+		<control>In case there are more than 10 &lt;PtcptInFail&gt;.&lt;HghstInVol&gt; entries, all entries having &lt;Rank&gt; 11 and higher must have the same &lt;FaildRate&gt;.&lt;Vοl&gt; as the 10th placed entry.</control>
+		<error_code>MSF-025</error_code>
+		<error_message>The entries of Participants in Fail, for the Highest in Volume block, that have Rank 11 and higher do not have the same Volume Failed Rate as the 10th placed entry.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.12</number>
+		<control>There cannot be two or more &lt;PtcptInFail&gt;.&lt;HghstInVal&gt; entries having the same &lt;LEI&gt; value.</control>
+		<error_code>MSF-026</error_code>
+		<error_message>At least two entries in the Participants in Fail Highest Value have the same LEI [&lt;PtcptInFail&gt;.&lt;HghstInVal&gt;.&lt;LEI&gt;].</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.13</number>
+		<control>For all &lt;PtcptInFail&gt;.&lt;HghstInVal&gt;.&lt;Aggt&gt; entries, the sum of &lt;Sttld&gt;.&lt;Vol&gt; value and &lt;Faild&gt;.&lt;Vol&gt; value must result to the value of &lt;Ttl&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-027</error_code>
+		<error_message>The sum of the Total Settled and Failed Volume values, of the Participants in Fail, for the Highest in Value block, does not result to the value of the Total Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.14</number>
+		<control>For all &lt;PtcptInFail&gt;.&lt;HghstInVal&gt;.&lt;Aggt&gt; entries, the ratio of &lt;Sttld&gt;.&lt;Vol&gt; value over &lt;Ttl&gt;.&lt;Vol&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-028</error_code>
+		<error_message>The ratio of the Total Failed over Total Volume, of the Participants in Fail, for the Highest in Value block, does not result to the value of the Failed Rate Volumes.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.15</number>
+		<control>For all &lt;PtcptInFail&gt;.&lt;HghstInVal&gt;.&lt;Aggt&gt; entries, the sum of &lt;Sttld&gt;.&lt;Val&gt; value and &lt;Faild&gt;.&lt;Val&gt; value must result to the value of &lt;Ttl&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-029</error_code>
+		<error_message>The sum of the Total Settled and Failed Value values, of the Participants in Fail, for the Highest in Value block, does not result to the value of the Total Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.16</number>
+		<control>For all &lt;PtcptInFail&gt;.&lt;HghstInVal&gt;.&lt;Aggt&gt; entries, the ratio of &lt;Faild&gt;.&lt;Val&gt; value over &lt;Ttl&gt;.&lt;Val&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-030</error_code>
+		<error_message>The ratio of the Total Failed over Total Value, of the Participants in Fail, for the Highest in Value block, does not result to the value of the Failed Rate Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.17</number>
+		<control>There must not be two or more &lt;PtcptInFail&gt;.&lt;HghstInVal&gt; entries having the same &lt;Rank&gt; value.</control>
+		<error_code>MSF-031</error_code>
+		<error_message>At least two entries of the Participants in Fail, for the Highest in Value block, share the same Rank value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.18</number>
+		<control>When all &lt;Rank&gt; values of all &lt;PtcptInFail&gt;.&lt;HghstInVal&gt; entries are sorted in ascending order must result to a list of sequential numbers, starting from 1 and increasing by 1.</control>
+		<error_code>MSF-032</error_code>
+		<error_message>The ascending list of Ranks in the Participants in Fail, for the Highest in Value block, is not a list of sequential numbers.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.19</number>
+		<control>Ranking all &lt;PtcptInFail&gt;.&lt;HghstInVal&gt; entries by descending order based on the &lt;FaildRate&gt;.&lt;Val&gt; and ranking all same entries by ascending order based &lt;Rank&gt; must result to the same order. Notes: - If two or more entries have the same &lt;FaildRate&gt;.&lt;Val&gt; value, these entries should be further ordered by &lt;LEI&gt; in ascending order</control>
+		<error_code>MSF-033</error_code>
+		<error_message>The ranked Failed Rate values of the Participants in Fail, for the Highest in Value block, do not follow the same order as the Rank values.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.20</number>
+		<control>In case there are more than 10 &lt;PtcptInFail&gt;.&lt;HghstInVal&gt; entries, all entries having &lt;Rank&gt; 11 and higher must have the same &lt;FaildRate&gt;.&lt;Val&gt; as the 10th placed entry.</control>
+		<error_code>MSF-034</error_code>
+		<error_message>The entries of Participants in Fail, for the Highest in Value block, that have Rank 11 and higher do not have the same Value Failed Rate as the 10th placed entry.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.21</number>
+		<control>In case an entry in &lt;PtcptInFail&gt;.&lt;HghstInVol&gt; and an entry in &lt;PtcptInFail&gt;.&lt;HghstInVal&gt; relate to the same &lt;LEI&gt; (i.e. the same participant is included in both Highest in Volume and Highest in Value blocks), the figures presented in both blocks for the same participant must be identical.</control>
+		<error_code>MSF-035</error_code>
+		<error_message>The entry with LEI [&lt;PtcptInFail&gt;.&lt;HghstInVal&gt;.&lt;LEI&gt;] exists in both the Highest in Volume block and the Highest in Value block of the Participants in Fail, but they do not share the same figures.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>3.1</number>
+		<control>The currency code contained in each &lt;Ccy&gt; block contained in the &lt;FlsPerCcy&gt; must be valid against FIRDS lookup.</control>
+		<error_code>MSF-036</error_code>
+		<error_message>At least one Currency code [&lt;FlsPerCcy&gt;.&lt;Ccy&gt;], in the Fails per Currency block, is not valid according to the FIRDS database.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>3.2</number>
+		<control>There must not be two or more &lt;Ccy&gt; blocks contained in the &lt;FlsPerCcy&gt; having the same currency code.</control>
+		<error_code>MSF-037</error_code>
+		<error_message>The Currency code [&lt;FlsPerCcy&gt;.&lt;Ccy&gt;] appears more than once in the Fails per Currency block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>3.3</number>
+		<control>For all &lt;FlsPerCcy&gt;.&lt;Data&gt; entries, the sum of &lt;Sttld&gt;.&lt;Vol&gt; value and &lt;Faild&gt;.&lt;Vol&gt; value must result to the value of &lt;Ttl&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-038</error_code>
+		<error_message>The sum of the Fails per Currency block does not result to the value of the Total Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.4</number>
+		<control>For all &lt;FlsPerCcy&gt;.&lt;Data&gt; entries, the ratio of &lt;Faild&gt;.&lt;Vol&gt; value over &lt;Ttl&gt;.&lt;Vol&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-039</error_code>
+		<error_message>The ratio of the Total Failed over Total Volume, of the Fails per Currency block, does not result to the value of the Failed Rate Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.5</number>
+		<control>The sum of &lt;Sttld&gt;.&lt;Vol&gt; values of all &lt;FlsPerCcy&gt;.&lt;Data&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; value</control>
+		<error_code>MSF-040</error_code>
+		<error_message>The sum all of the Settled Volume values, of the Fails per Currency block, is not equal to the Monthly Aggregates Total Settled Volume value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.6</number>
+		<control>The sum of &lt;Faild&gt;.&lt;Vol&gt; values of all &lt;FlsPerCcy&gt;.&lt;Data&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; value</control>
+		<error_code>MSF-041</error_code>
+		<error_message>The sum all of the Failed Volume values, of the Fails per Currency block, is not equal to the Monthly Aggregates Total Failed Volume value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.7</number>
+		<control>For all &lt;FlsPerCcy&gt;.&lt;Data&gt; entries, the sum of &lt;Sttld&gt;.&lt;Val&gt; value and &lt;Faild&gt;.&lt;Val&gt; value must result to the value of &lt;Ttl&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-042</error_code>
+		<error_message>The sum of the Settled and Failed Value values, of the Fails per Currency block does not result to the value of the Total Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.8</number>
+		<control>For all &lt;FlsPerCcy&gt;.&lt;Data&gt; entries, the ratio of &lt;Faild&gt;.&lt;Val&gt; value over &lt;Ttl&gt;.&lt;Val&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-043</error_code>
+		<error_message>The ratio of the Total Failed over Total Value, of the Fails per Currency block, does not result to the value of the Failed Rate Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.9</number>
+		<control>The sum of &lt;Sttld&gt;.&lt;Val&gt; values of all &lt;FlsPerCcy&gt;.&lt;Data&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Val&gt; value</control>
+		<error_code>MSF-044</error_code>
+		<error_message>The sum all of the Settled Value values, of the Fails per Currency block, is not equal to the Monthly Aggregates Total Settled Value value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.10</number>
+		<control>The sum of &lt;Faild&gt;.&lt;Val&gt; values of all &lt;FlsPerCcy&gt;.&lt;Data&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; value &lt;FlsPerFinInstrmTp&gt;.&lt;Eqty&gt; &lt;FlsPerFinInstrmTp&gt;.&lt;SvrgnDebt&gt; &lt;FlsPerFinInstrmTp&gt;.&lt;Bd&gt; &lt;FlsPerFinInstrmTp&gt;.&lt;OthrTrfblScties&gt; &lt;FlsPerFinInstrmTp&gt;.&lt;CllctvInvstmtUdrtkgs&gt; &lt;FlsPerFinInstrmTp&gt;.&lt;MnyMktInstrm&gt; &lt;FlsPerFinInstrmTp&gt;.&lt;EmssnAllwnc&gt; &lt;FlsPerFinInstrmTp&gt;.&lt;Othr&gt;</control>
+		<error_code>MSF-045</error_code>
+		<error_message>The sum all of the Failed Value values, of the Fails per Currency block is not equal to the Monthly Aggregates Total Failed Value value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>4.2</number>
+		<control>For all &lt;FlsPerFinInstrmTp&gt; entries, the sum of &lt;Sttld&gt;.&lt;Vol&gt; value and &lt;Faild&gt;.&lt;Vol&gt; value must result to the value of &lt;Ttl&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-047</error_code>
+		<error_message>The sum of the Settled and Failed Volume values, of the Fails per Financial Instrument block, does not result to the value of the Total Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>4.3</number>
+		<control>For all &lt;FlsPerFinInstrmTp&gt; entries, the ratio of &lt;Faild&gt;.&lt;Vol&gt; value over &lt;Ttl&gt;.&lt;Vo&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-048</error_code>
+		<error_message>The ratio of the Total Failed over Total Volume, of the Fails per Financial Instrument block, does not result to the value of the Failed Rate Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>4.4</number>
+		<control>The sum of &lt;Sttld&gt;.&lt;Vol&gt; of all &lt;FlsPerFinInstrmTp&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; value</control>
+		<error_code>MSF-049</error_code>
+		<error_message>The sum of all the Settled Volume values, of the Fails per Financial Instrument block, is not equal to the Monthly Aggregates Total Settled Volume value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>4.5</number>
+		<control>The sum of &lt;Faild&gt;.&lt;Vol&gt; of all &lt;FlsPerFinInstrmTp&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; value</control>
+		<error_code>MSF-050</error_code>
+		<error_message>The sum of all the Failed Volume values, of the Fails per Financial Instrument block, is not equal to the Monthly Aggregates Total Failed Volume value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>4.6</number>
+		<control>For all &lt;FlsPerFinInstrmTp&gt; entries, the sum of &lt;Sttld&gt;.&lt;Val&gt; value and &lt;Faild&gt;.&lt;Val&gt; value must result to the value of &lt;Ttl&gt;.&lt;Val&gt;&gt;</control>
+		<error_code>MSF-051</error_code>
+		<error_message>The sum of the Settled and Failed Value, of the Fails per Financial Instrument block, does not result to the value of the Total Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>4.7</number>
+		<control>For all &lt;FlsPerFinInstrmTp&gt; entries, the ratio of &lt;Faild&gt;.&lt;Val&gt; value over &lt;Ttl&gt;.&lt;Val&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-052</error_code>
+		<error_message>The ratio of the Total Failed over Total Value, of the Fails per Financial Instrument block, does not result to the value of the Failed Rate Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>4.8</number>
+		<control>The sum of &lt;Sttld&gt;.&lt;Val&gt; of all &lt;FlsPerFinInstrmTp&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Val&gt; value</control>
+		<error_code>MSF-053</error_code>
+		<error_message>The sum of all the Settled Value values, of the Fails per Financial Instrument block is not equal to the Monthly Aggregates Total Settled Value value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>4.9</number>
+		<control>The sum of &lt;Faild&gt;.&lt;Val&gt; of all &lt;FlsPerFinInstrmTp&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; value</control>
+		<error_code>MSF-054</error_code>
+		<error_message>The sum of all the Failed Value values, of the Fails per Financial Instrument block, is not equal to the Monthly Aggregates Total Failed Value value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>5.1</number>
+		<control>There cannot be two or more &lt;SctiesInFail&gt;.&lt;HghstInVol&gt;.&lt;FinInstrmId&gt; entries having the same &lt;ISIN&gt; value.</control>
+		<error_code>MSF-055</error_code>
+		<error_message>The ISIN code [&lt;SctiesInFail&gt;.&lt;HghstInVol&gt;.&lt;FinInstrmId&gt;.&lt;ISIN&gt;] appears more than once in the Securities in Fail block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>5.2</number>
+		<control>When all &lt;Rank&gt; values of all &lt;SctiesInFail&gt;.&lt;HghstInVol&gt; entries are sorted in ascending order must result to a list of sequential numbers, starting from 1 and increasing by 1.</control>
+		<error_code>MSF-056</error_code>
+		<error_message>The ascending list of Ranks in Securities in Fail , for the Highest in Volume block, is not a list of sequential numbers.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>5.3</number>
+		<control>There cannot be two or more &lt;SctiesInFail&gt;.&lt;HghstInVal&gt;.&lt;FinInstrmId&gt; entries having the same &lt;ISIN&gt; value.</control>
+		<error_code>MSF-057</error_code>
+		<error_message>The ISIN code [&lt;SctiesInFail&gt;.&lt;HghstInVal&gt;.&lt;FinInstrmId&gt;.&lt;ISIN&gt;] appears more than once in the Securities in Fail block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>5.4</number>
+		<control>When all &lt;Rank&gt; values of all &lt;SctiesInFail&gt;.&lt;HghstInVal&gt; entries are sorted in ascending order must result to a list of sequential numbers, starting from 1 and increasing by 1. Fails Per Transaction Type: &lt;FlsPerTxTp&gt;.&lt;SctiesBuyOrSell&gt; &lt;FlsPerTxTp&gt;.&lt;CollMgmtOpr&gt; &lt;FlsPerTxTp&gt;.&lt;SctiesLndgOrBrrwg&gt; &lt;FlsPerTxTp&gt;.&lt;RpAgrmt&gt; &lt;FlsPerTxTp&gt;.&lt;Othr&gt;</control>
+		<error_code>MSF-058</error_code>
+		<error_message>The ascending list of Ranks in Securities in Fail , for the Highest in Value block, is not a list of sequential numbers.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>6.2</number>
+		<control>For all &lt;FlsPerTxTp&gt; entries, the sum of &lt;Sttld&gt;.&lt;Vol&gt; value and &lt;Faild&gt;.&lt;Vol&gt; value must result to the value of &lt;Vol&gt;.&lt;Ttl&gt;</control>
+		<error_code>MSF-060</error_code>
+		<error_message>The sum of the Settled and Failed Volume, of the Fails per Fails per Transaction Type block(s) &lt;Transactiontypeblock&gt;, does not result to the value of the Total Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>6.3</number>
+		<control>For all &lt;FlsPerTxTp&gt; entries, the ratio of &lt;Faild&gt;.&lt;Vol&gt; value over &lt;Ttl&gt;.&lt;Vol&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-061</error_code>
+		<error_message>The ratio of Total Failed over Total Volume values, of the Fails per Fails per Transaction Type block(s) &lt;Transactiontypeblock&gt;, does not result to the value of the Failed Rate Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>6.4</number>
+		<control>The sum of all &lt;Sttld&gt;.&lt;Vol&gt; of all &lt;FlsPerTxTp&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; value</control>
+		<error_code>MSF-062</error_code>
+		<error_message>The sum of all the Settled Volume values, of the Fails per Fails per Transaction Type block, is not equal to the Monthly Aggregates Total Settled Volume value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>6.5</number>
+		<control>The sum of all &lt;Faild&gt;.&lt;Vol&gt; of all &lt;FlsPerTxTp&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; value</control>
+		<error_code>MSF-063</error_code>
+		<error_message>The sum all of the Failed Volume values, of the Fails per Transaction Type block, is not equal to the Monthly Aggregates Total Failed Volume value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>6.6</number>
+		<control>For all &lt;FlsPerTxTp&gt; entries, the sum of &lt;Sttld&gt;.&lt;Val&gt; value and &lt;Faild&gt;.&lt;Val&gt; value must result to the value of &lt;Ttl&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-064</error_code>
+		<error_message>The sum of the Settled and Failed Value values, of the Fails per Transaction Type block(s) &lt;Transactiontypeblock&gt;, does not result to the value of the Total Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>6.7</number>
+		<control>For all &lt;FlsPerTxTp&gt; entries, the ratio of &lt;Faild&gt;.&lt;Val&gt; value over &lt;Ttl&gt;.&lt;Val&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-065</error_code>
+		<error_message>The ratio of the Total Failed over Total Value, of the Fails per Transaction Type block(s) &lt;Transactiontypeblock&gt;, does not result to the value of the Failed Rate Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>6.8</number>
+		<control>The sum of all &lt;Sttld&gt;.&lt;Val&gt; of all &lt;FlsPerTxTp&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Val&gt; value</control>
+		<error_code>MSF-066</error_code>
+		<error_message>The sum all of the Settled Value values, of the Fails per Transaction Type block, is not equal to the Monthly Aggregates Total Settled Value value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>6.9</number>
+		<control>The sum of all &lt;Faild&gt;.&lt;Val&gt; of all &lt;FlsPerTxTp&gt; entries must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; value</control>
+		<error_code>MSF-067</error_code>
+		<error_message>The sum all of the Failed Value values, of the Fails per Transaction Type block, is not equal to the Monthly Aggregates Total Failed Value value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.1</number>
+		<control>All &lt;DalyData&gt;.&lt;RptgDt&gt; values must be within the &lt;RptHdr&gt;.&lt;RptgPrd&gt; range (from / to dates)</control>
+		<error_code>MSF-068</error_code>
+		<error_message>The Reporting Date [&lt;DalyData&gt;.&lt;RptgDt&gt;] is not within the range of the Monthly Reporting Period.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>7.4</number>
+		<control>The &lt;FaildScties&gt;.&lt;Sttld&gt;.&lt;V ol&gt; and the &lt;FaildCsh&gt;.&lt;Sttld&gt;.&lt;Vol&gt; must be equal</control>
+		<error_code>MSF – 069</error_code>
+		<error_message>The volume reported under FailedSecurities / Settled is different from the volume reported under FailedCash / Settled</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>7.5</number>
+		<control>The &lt;FaildScties&gt;.&lt;Sttld&gt;.&lt;Val&gt; and the &lt;FaildCsh&gt;.&lt;Sttld&gt;.&lt;Val&gt; must be equal</control>
+		<error_code>MSF – 070</error_code>
+		<error_message>The value reported under FailedSecurities / Settled is different from the value reported under FailedCash / Settled</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>7.6</number>
+		<control>The &lt;FaildScties&gt;.&lt;Ttl&gt;.&lt;Vol&gt; and the &lt;FaildCsh&gt;.&lt;Ttl&gt;.&lt;Vol&gt; must be equal</control>
+		<error_code>MSF – 071</error_code>
+		<error_message>The volume reported under FailedSecurities / Total is different from the volume reported under FailedCash / Total</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>7.7</number>
+		<control>The &lt;FaildScties&gt;.&lt;Ttl&gt;.&lt;Val&gt; and the &lt;FaildCsh&gt;.&lt;Ttl&gt;.&lt;Val&gt; must be equal</control>
+		<error_code>MSF – 072</error_code>
+		<error_message>The value reported under FailedSecurities / Total is different from the value reported under FailedCash / Total</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>7.1.1</number>
+		<control>For all entries per [all Financial instruments, all Transaction types, per Intra/ Cross CSD, all Types of instructions] the sum of &lt;FaildScties&gt;.&lt;Sttld&gt;.&lt;Vol&gt; + &lt;FaildScties&gt;.&lt;Faild&gt;.&lt;V [all Financial instruments, ol&gt; + &lt;FaildCsh&gt;.&lt;Faild&gt;.&lt;Vol&gt; must be equal to the value of &lt;FaildScties&gt;.&lt;Ttl&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-074</error_code>
+		<error_message>In the Failure to deliver securities block for Financial instrument &lt;Financialinstrument&gt;, for Transaction type &lt;Transactiontype&gt;, per &lt;Intra/CrossCSD&gt; and Type of instruction &lt;Typeofinstruction&gt; the sum of the Settled and Failed Volume does not result to the value of the Total Volume. securities block for Financial instrument</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.1.2</number>
+		<control>For all entries per [all Financial instruments, all Transaction types, per Intra/ Cross CSD, all Types of instructions] of the &lt;FaildScties&gt; block the ratio of &lt;Faild&gt;.&lt;Vol&gt; value over &lt;Ttl&gt;.&lt;Vol&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-075</error_code>
+		<error_message>In the Failure to deliver securities block for Financial instrument &lt;Financialinstrument&gt;, for Transaction type &lt;Transactiontype&gt;, per &lt;Intra/CrossCSD&gt; and Type of instruction &lt;Typeofinstruction&gt; the ratio of Total Failed over Total Volume values does not result to the value of the Failed Rate Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.1.3</number>
+		<control>For all entries per [all Financial instruments, all Transaction types, per Intra/ Cross CSD, all Types of instructions] the sum of &lt;FaildScties&gt;.&lt;Sttld&gt;.&lt;Val&gt; + &lt;FaildScties&gt;.&lt;Faild&gt;.&lt;Val&gt; + + &lt;FaildCsh&gt;.&lt;Faild&gt;.&lt;Val&gt; value must be equal to the value of &lt;FaildScties&gt;.&lt;Ttl&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-076</error_code>
+		<error_message>In the Failure to deliver securities block for Financial instrument &lt;Financialinstrument&gt;, for Transaction type &lt;Transactiontype&gt;, per &lt;Intra/CrossCSD&gt; and Type of instruction &lt;Typeofinstruction&gt; the sum of the Settled and Failed Value values does not result to the value of the Total Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.1.4</number>
+		<control>For all entries per [all Financial instruments, all Transaction types, per Intra/ Cross CSD, all Types of instructions] of the &lt;FaildScties&gt; block the ratio of &lt;Faild&gt;.&lt;Val&gt; value over &lt;Ttl&gt;.&lt;Val&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-077</error_code>
+		<error_message>In the Failure to deliver securities block for Financial instrument &lt;Financialinstrument&gt;, for Transaction type &lt;Transactiontype&gt;, per &lt;Intra/CrossCSD&gt; and Type of instruction &lt;Typeofinstruction&gt; the ratio of the Total Failed over Total Value does not result to the value of the Failed Rate Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.2.1</number>
+		<control>For all entries per [all Financial instruments, all Transaction types, per Intra/ Cross CSD, all Types of instructions] the sum of &lt;FaildCsh&gt;.&lt;Sttld&gt;.&lt;Vol&gt; + &lt;FaildCsh&gt;.&lt;Faild&gt;.&lt;Vol&gt; + &lt;FaildScties&gt;.&lt;Faild&gt;.&lt;Vol&gt; must be equal to the value of &lt;FaildCsh&gt;.&lt;Ttl&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF – 078</error_code>
+		<error_message>In the Failure to deliver cash block for Financial instrument &lt;Financialinstrument&gt;, for Transaction type &lt;Transactiontype&gt;, per &lt;Intra/CrossCSD&gt; and Type of instruction &lt;Typeofinstruction&gt; the sum of the Settled and Failed Volume does not result to the value of the Total Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.2.2</number>
+		<control>For all entries per [all Financial instruments, all Transaction types, per Intra/ Cross CSD, all Types of instructions] of the &lt;FaildCsh&gt; block the ratio of &lt;Faild&gt;.&lt;Vol&gt; value over &lt;Ttl&gt;.&lt;Vol&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF – 079</error_code>
+		<error_message>In the Failure to deliver cash block for Financial instrument &lt;Financialinstrument&gt;, for Transaction type &lt;Transactiontype&gt;, per &lt;Intra/CrossCSD&gt; and Type of instruction &lt;Typeofinstruction&gt; the ratio of Total Failed over Total Volume values does not result to the value of the Failed Rate Volume.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.2.3</number>
+		<control>For all entries per [all Financial instruments, all Transaction types, per Intra/ Cross CSD, all Types of instructions] the sum of &lt;FaildCsh&gt;.&lt;Sttld&gt;.&lt;Val&gt; + &lt;FaildCsh&gt;.&lt;Faild&gt;.&lt;Val&gt; + &lt;FaildScties&gt;.&lt;Faild&gt;.&lt;Val&gt; must be equal to the value of &lt;FaildCsh&gt;.&lt;Val&gt;.&lt;Ttl&gt;</control>
+		<error_code>MSF – 080</error_code>
+		<error_message>In the Failure to deliver cash block for Financial instrument &lt;Financialinstrument&gt;, for Transaction type &lt;Transactiontype&gt;, per &lt;Intra/CrossCSD&gt; and Type of instruction &lt;Typeofinstruction&gt; the sum of the Settled and Failed Value values does not result to the value of the Total Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.2.4</number>
+		<control>For all entries per [all Financial instruments, all Transaction types, per Intra/ Cross CSD, all Types of instructions] of the &lt;FaildCsh&gt; block the ratio of &lt;Faild&gt;.&lt;Val&gt; value over &lt;Ttl&gt;.&lt;Val&gt; value must result to the value of &lt;FaildRate&gt;.&lt;Val&gt;</control>
+		<error_code>MSF – 081</error_code>
+		<error_message>In the Failure to deliver cash block for Financial instrument &lt;Financialinstrument&gt;, for Transaction type &lt;Transactiontype&gt;, per &lt;Intra/CrossCSD&gt; and Type of instruction &lt;Typeofinstruction&gt; the ratio of the Total Failed over Total Value does not result to the value of the Failed Rate Value.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.1</number>
+		<control>The sum of all &lt;Faild&gt;.&lt;Vol&gt; values of all entries per [all Financial instruments, all Transaction types, both Intra/ Cross CSD, all Types of instructions, both Failed Securities/ Failed Cash blocks], must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; value</control>
+		<error_code>MSF-082</error_code>
+		<error_message>The sum all of the Failed Volume values of the daily records is not equal to the Monthly Aggregates Total Failed Volume value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.2</number>
+		<control>The sum of all &lt;Sttld&gt;.&lt;Vol&gt; values of all entries per [all Financial instruments, all Transaction types, both Intra/ Cross CSD, all Types of instructions, Failed Securities block], must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; and The sum of all &lt;Sttld&gt;.&lt;Vol&gt; values of all entries per [all Financial instruments, all Transaction types, both Intra/ Cross CSD, all Types of instructions, Failed Cash block] must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-083</error_code>
+		<error_message>The sum all of the Settled Volume values of the daily records is not equal to the Monthly Aggregates Total Settled Volume value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.3</number>
+		<control>The sum of all &lt;Faild&gt;.&lt;Val&gt; values of all entries per [all Financial instruments, all Transaction types, both Intra/ Cross CSD, all Types of instructions, both Failed Securities/ Failed Cash blocks], must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; value</control>
+		<error_code>MSF-084</error_code>
+		<error_message>The sum all of the Failed Value values of the daily records is not equal to the Monthly Aggregates Total Failed Value value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.4</number>
+		<control>The sum of all &lt;Sttld&gt;.&lt;Val&gt; values of all entries per [all Financial instruments, all Transaction types, both Intra/ Cross CSD, all Types of instructions, Failed Securities block], must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Val&gt; and The sum of all &lt;Sttld&gt;.&lt;Val&gt; values of all entries per [all Financial instruments, all Transaction types, both Intra/ Cross CSD, all Types of instructions, Failed Cash block], must be equal to the &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-085</error_code>
+		<error_message>The sum all of the Settled Value values of the daily records is not equal to the Monthly Aggregates Total Settled Value value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.5</number>
+		<control>For each one of the Financial instruments, for all Transaction types, for both Intra/ Cross CSD, for all Types of instructions, for the Failed Securities block, the sum of &lt;Sttld&gt;.&lt;Vol&gt; must be equal to the corresponding &lt;FlsPerFinInstrmTp&gt;.&lt;FinancialInstumentType&gt;.&lt;Vol&gt;.&lt;Sttld&gt; and For each one of the Financial instruments types, for all Transaction types, for both Intra/ Cross CSD, for all Types of instructions, for the Failed Cash block, the sum of &lt;Sttld&gt;.&lt;Vol&gt; must be equal to the corresponding &lt;FlsPerFinInstrmTp&gt;.&lt;FinancialInstumentType&gt;.&lt;Vol&gt;.&lt;Sttld&gt;</control>
+		<error_code>MSF-086</error_code>
+		<error_message>The sum of all the Settled Volume values of the Financial Instrument Type(s) &lt;FinancialInstrumenttypes&gt; of the daily records is not equal to the Settled Volume value corresponding to the monthly record for the Financial instrument(s) &lt;FinancialInstrument&gt; of the Fails per Financial Instrument block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.6</number>
+		<control>For each one of the Financial Instrument type for all Transaction types, for both Intra/ Cross CSD, for all Types of instructions, for both Failed Securities/ Failed Cash blocks, the sum of &lt;Faild&gt;.&lt;Vol&gt; must be equal to the corresponding &lt;FlsPerFinInstrmTp&gt;.&lt;FinancialInstumentType&gt;.&lt;Faild&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-087</error_code>
+		<error_message>The sum of all the Failed Volume values of the Financial Instrument Type(s) &lt;Financial Instrument types&gt; of the daily records is not equal to the Failed Volume value corresponding to the monthly record for the Financial Instrument(s) &lt;FinancialInstrument&gt; of the Fails per Financial Instrument block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.7</number>
+		<control>For each one of the Financial instruments, for all Transaction types, for both Intra/ Cross CSD, for all Types of instructions, for the Failed Securities block, the sum of &lt;Sttld&gt; must be equal to the corresponding &lt;FlsPerFinInstrmTp&gt;.&lt;FinancialInstumentType&gt;.&lt;Sttld&gt;.&lt;Val&gt; and For each one of the Financial instruments, for all Transaction types, for both Intra/ Cross CSD, for all Types of instructions, for the Failed Cash block, the sum of &lt;Sttld&gt; must be equal to the corresponding &lt;FlsPerFinInstrmTp&gt;.&lt;FinancialInstumentType&gt;.&lt;Sttld&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-088</error_code>
+		<error_message>The sum of all the Settled Value values of the Financial Instrument Type(s) &lt;FinancialInstrumenttypes&gt; of the daily records is not equal to the Settled Value value corresponding to the monthly record for the Financial instrument(s) &lt;FinancialInstrument&gt; of the Fails per Financial Instrument block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.8</number>
+		<control>For each one of the Financial instruments, for all Transaction types, for both Intra/ Cross CSD, for all Types of instructions, for both Failed Securities/ Failed Cash blocks, the sum of &lt;Faild&gt;.&lt;Val&gt; must be equal to the corresponding &lt;FlsPerFinInstrmTp&gt;.&lt;FinancialInstumentType)&gt;.&lt;Faild&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-089</error_code>
+		<error_message>The sum of all the Failed Value values of the Financial Instrument Type(s) &lt;FinancialInstrumenttypes&gt; of the daily records is not equal to the Failed Value value corresponding to the monthly record for the Financial instrument(s) &lt;FinancialInstrument&gt; of the Fails per Financial Instrument block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.9</number>
+		<control>For each one of the Transaction types, for all Financial instruments, for both Intra/ Cross CSD, for all Types of instructions, for the Failed Securitiesblock, the sum of &lt;Sttld&gt;.&lt;Vol&gt; must be equal to the corresponding &lt;FlsPerTxTp&gt;.&lt;Transactiontypes&gt;.&lt;Sttld&gt;.&lt;Vol&gt; and For each one of the Transaction types, for all Financial instruments, for both Intra/ Cross CSD, for all Types of instructions, for the Failed Cash block, the sum of &lt;Sttld&gt;.&lt;Vol&gt; must be equal to the corresponding &lt;FlsPerTxTp&gt;.&lt;Transactiontypes&gt;.&lt;Sttld&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-090</error_code>
+		<error_message>The sum of all the Settled Volume values of the transaction type(s) &lt;Transactiontypes&gt; of the daily records is not equal to the Settled Volume value corresponding to the monthly record for Transaction type &lt;TransactionType&gt; of the Fails per Transaction Type block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.1 0</number>
+		<control>For each one of the Transaction types, for all Financial instruments, for both Intra/ Cross CSD, for all Types of instructions, for both Failed Securities/ Failed Cash blocks the sum of &lt;Faild&gt;.&lt;Vol&gt; must be equal to the corresponding &lt;FlsPerTxTp&gt;.&lt;Transactiontypes&gt;.&lt;Faild&gt;.&lt;Vol&gt;</control>
+		<error_code>MSF-091</error_code>
+		<error_message>The sum of all the Failed Volume values of the transaction type(s) &lt;Transactiontypes&gt; of the daily records is not equal to the Failed Volume value corresponding to the monthly record for Transaction type &lt;TransactionType&gt; of the Fails per Transaction Type block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.1 1</number>
+		<control>For each one of the Transaction types, for all Financial instruments, for both Intra/ Cross CSD, for all Types of instructions, for the Failed Securities block, the sum of &lt;Sttld&gt;.&lt;Val&gt; must be equal to the corresponding &lt;FlsPerTxTp&gt;.&lt;Transactiontypes&gt;.&lt;Sttld&gt;.&lt;Val&gt; and For each one of the Transaction types, for all Financial instruments, for both Intra/ Cross CSD, for all Types of instructions, for the Failed Cash block, the sum of &lt;Sttld&gt;.&lt;Val&gt; must be equal to the corresponding &lt;FlsPerTxTp&gt;.&lt;Transactiontypes&gt;.&lt;Sttld&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-092</error_code>
+		<error_message>The sum of all the Settled Value values of the transaction type(s) &lt;Transactiontypes&gt; of the daily records is not equal to the Settled Value value corresponding to the monthly record for Transaction type &lt;TransactionType&gt; of the Fails per Transaction Type block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>7.3.1 2</number>
+		<control>For each one of the Transaction types, for all Financial instruments, for both Intra/ Cross CSD, for all Types of instructions, for both Failed Securities/ Failed Cash blocks, the sum of &lt;Faild&gt;.&lt;Val&gt; must be equal to the corresponding &lt;FlsPerTxTp&gt;.&lt;Transactiontypes&gt;.&lt;Faild&gt;.&lt;Val&gt;</control>
+		<error_code>MSF-093</error_code>
+		<error_message>The sum of all the Failed Value values of the transaction type(s) &lt;Transactiontypes&gt; of the daily records is not equal to the Failed Value value corresponding to the monthly record for Transaction type &lt;TransactionType&gt; of the Fails per Transaction Type block.</error_message>
+		<record_identifier>Yes</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>8.1</number>
+		<control>The filename of a newly received file must either relate to a new &lt;Sender&gt;_&lt;FileType&gt;_&lt;Recipient&gt;_&lt;GenericCode1&gt; combination with &lt;GenericCode2&gt; (i.e. version) set to “1”, or a previously submitted &lt;Sender&gt;_&lt;FileType&gt;_&lt;Recipient&gt;_&lt;GenericCode1&gt; combination with &lt;GenericCode2&gt; (i.e. version) set to the previous Version increased by “1”.</control>
+		<error_code>MSF-094</error_code>
+		<error_message>The version [&lt;GenericCode2&gt;] of the file [&lt;Sender&gt;_&lt;FileType&gt; _&lt;Recipient&gt;_&lt;GenericCode&gt;_&lt;GenericCode2&gt;] is not correct.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>8.2</number>
+		<control>A report with RptSts=NEWT must relate to a SSS ID- ReportingPeriod combination that does not exist in the CSDR7 database. A report with RptSts=AMND must relate to a SSS ID- ReportingPeriod combination that exists in the CSDR7 database. A report with RptSts=CANC must relate to a SSS ID- ReportingPeriod combination that exists in the CSDR7 database.</control>
+		<error_code>MSF-095</error_code>
+		<error_message>For a New report, the SSS ID – Reporting Period [&lt;SSSIDfromthefilename&gt; - &lt;RptgPrd&gt;] combination already exists in the database. For an Amendment on a report or a Cancellation of a report, the SSS ID – Reporting Period [&lt;SSSIDfromthefilename&gt; - &lt;RptgPrd&gt;] combination does not exist in the database.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>8.3</number>
+		<control>The contact details of the CA Legal, Business and IT Representative must be populated (i.e. CA profile must be defined).</control>
+		<error_code>MSF-096</error_code>
+		<error_message>The contact details of the CA Legal, Business and IT Representative are not populated.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>8.4</number>
+		<control>The status of the CA profile must be ‘active’</control>
+		<error_code>MSF-097</error_code>
+		<error_message>The status of the CA profile is ‘Inactive’</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>8.5</number>
+		<control>The reporting period of a report must not be a future date.</control>
+		<error_code>MSF-098</error_code>
+		<error_message>The Reporting Period of the report is a future date.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>8.6</number>
+		<control>The reporting period end date of a report must not be strictly earlier than 31 January 2022 (this date is configurable in the system).</control>
+		<error_code>MSF-099</error_code>
+		<error_message>The Reporting Period of the report is strictly earlier than &lt;dateconfiguredinthesystem&gt;.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.1</number>
+		<control>The &lt;RptHdr&gt;.&lt;RptgPrd&gt;.&lt;FrDt&gt; must be in the form YYYY-01-01.</control>
+		<error_code>ASF-001</error_code>
+		<error_message>The Reporting Period From date is not in the correct format of YYYY-01-01.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.2</number>
+		<control>The &lt;RptHdr&gt;.&lt;RptgPrd&gt;.&lt;ToDt&gt; must be in the form YYYY-12-31.</control>
+		<error_code>ASF-002</error_code>
+		<error_message>The Reporting Period To date is not in the correct format of YYYY-12-31.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.3</number>
+		<control>The &lt;SctiesSttlmSys&gt;.&lt;SysId&gt; must be identical to the corresponding SSS name of the ID contained in the filename of the report, as stored in the CSDR7 system.</control>
+		<error_code>ASF-003</error_code>
+		<error_message>The SSS ID provided in the header is not the same as the one provided in the filename.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.4</number>
+		<control>The combination of &lt;SctiesSttlmSys&gt;.&lt;SysId&gt; and &lt;SctiesSttlmSys&gt;.&lt;CtryOfJursdctn&gt; must be valid against the ESMA SSS-Country mapping configuration stored in the DB.</control>
+		<error_code>ASF-004</error_code>
+		<error_message>The combination of SSS ID and Country of Jurisdiction is not correct.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.5</number>
+		<control>The &lt;RptHdr&gt;.&lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must be validated against the ISO 1744211.</control>
+		<error_code>ASF-005</error_code>
+		<error_message>The Securities Settlement System LEI code is not a valid ISO 17442 code.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.6</number>
+		<control>The &lt;RptHdr&gt;.&lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must be a valid LEI code, as verified through a FIRDS lookup.</control>
+		<error_code>ASF-006</error_code>
+		<error_message>The Securities Settlement System LEI code is not a valid code acording to the GLEIF database.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.7</number>
+		<control>The &lt;SctiesSttlmSys&gt;.&lt;SysId&gt; and &lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must pair in the Securities Settlement Systems reference list stored in the CSDR7 system, as maintained by ESMA.</control>
+		<error_code>ASF-007</error_code>
+		<error_message>The combination of SSS ID and CSD LEI is not correct.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.8</number>
+		<control>The &lt;RptHdr&gt;.&lt;SctiesSttlmSys&gt;.&lt;CSDLglNm&gt; and &lt;RptHdr&gt;.&lt;SctiesSttlmSys&gt;.&lt;LEI&gt; must pair in the CSD reference list stored in the CSDR7 system, as maintained by ESMA.</control>
+		<error_code>ASF-008</error_code>
+		<error_message>The combination of CSD name and LEI is not correct.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.9</number>
+		<control>For the given annual report, at least one monthly report is available in the DB.</control>
+		<error_code>ASF-009</error_code>
+		<error_message>There is no Monthly Settlement Fails report, in the database, that corresponds to the submitted Annual Settlement Fails report.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>0.1 0</number>
+		<control>The combination of &lt;SctiesSttlmSys&gt;.&lt;SysId&gt; and &lt;SctiesSttlmSys&gt;.&lt;SysNm&gt; must be valid against the ESMA SSS ID – SSS name mapping configuration stored in the DB.</control>
+		<error_code>ASF-010</error_code>
+		<error_message>The combination of SSS ID and SSS name is not correct.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>1.1</number>
+		<control>The sum of &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; value and &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; value must result to the value of &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Vol&gt;</control>
+		<error_code>ASF-011</error_code>
+		<error_message>The sum of the Settled and Failed Volume, of the Annual Aggregates block, does not result to the value of the Total Volume.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>1.2</number>
+		<control>The ratio of &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Fails&gt;.&lt;Vol&gt; value over &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Vol&gt; value must result to the value of &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;FaildRate&gt;.&lt;Vol&gt;</control>
+		<error_code>ASF-012</error_code>
+		<error_message>The ratio of the Failed over the Total Volume, of the Annual Aggregates block, does not result to the value of the Failed Rate Volume.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>1.3</number>
+		<control>The sum of &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Val&gt; value and &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; value must result to the value of &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Val&gt;</control>
+		<error_code>ASF-013</error_code>
+		<error_message>The sum of the Settled and Failed Value, of the Annual Aggregates block, does not result to the value of the Total Value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>1.4</number>
+		<control>The ratio of &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Fails&gt;.&lt;Val&gt; value over &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Val&gt; value must result to the value of &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;FaildRate&gt;.&lt;Val&gt;</control>
+		<error_code>ASF-014</error_code>
+		<error_message>The ratio of the Failed over the Total Value, of the Annual Aggregates block, does not result to the value of the Failed Rate Value.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>2.1</number>
+		<control>The filename of a newly received file must either relate to a new &lt;Sender&gt;_&lt;FileType&gt;_&lt;Recipient&gt;_&lt;GenericCode1&gt; combination with &lt;GenericCode2&gt; (i.e. version) set to “1”, or a previously submitted &lt;Sender&gt;_&lt;FileType&gt;_&lt;Recipient&gt;_&lt;GenericCode1&gt; combination with &lt;GenericCode2&gt; (i.e. version) set to the previous Version increased by “1”.</control>
+		<error_code>ASF-015</error_code>
+		<error_message>The version [&lt;GenericCode2&gt;] of the file [&lt;Sender&gt;_&lt;FileType&gt;_ &lt;Recipient&gt;_&lt;GenericCode1&gt;_&lt;GenericCode2&gt;] is not correct.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.2</number>
+		<control>A report with RptSts=NEWT must relate to a SSS ID- ReportingPeriod combination that does not exist in the CSDR7 database. A report with RptSts=AMND must relate to a SSS ID- ReportingPeriod combination that exists in the CSDR7 database. A report with RptSts=CANC must relate to a SSS ID- ReportingPeriod combination that exists in the CSDR7 database.</control>
+		<error_code>ASF-016</error_code>
+		<error_message>For a New report, the SSS ID – Reporting Period [&lt;SSSIDfromthefilename&gt; - &lt;RptgPrd&gt;] combination already exists in the database. For an Amendment on a report or a Cancellation of a report, the SSS ID – Reporting Period [&lt;SSSIDfromthefilename&gt; - &lt;RptgPrd&gt;] combination does not exist in the database.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.3</number>
+		<control>The contact details of the CA Legal, Business and IT Representative must be populated (i.e. CA profile must be defined).</control>
+		<error_code>ASF-017</error_code>
+		<error_message>The contact details of the CA Legal, Business and IT Representative are not populated.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.4</number>
+		<control>The status of the CA profile must be ‘active’</control>
+		<error_code>ASF-018</error_code>
+		<error_message>The status of the CA profile is ‘Inactive’</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.5</number>
+		<control>The reporting period of a report must not be a future date.</control>
+		<error_code>ASF-019</error_code>
+		<error_message>The Reporting Period of the report is a future date.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>2.6</number>
+		<control>The reporting period end date of a report must not be strictly earlier than 31 December 2022 (this date is configurable in the system).</control>
+		<error_code>ASF-020</error_code>
+		<error_message>The Reporting Period of the report is strictly earlier than &lt;dateconfiguredinthesystem&gt;.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error</error_warning>
+	</rule>
+	<rule>
+		<number>3.1</number>
+		<control>The &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Vol&gt; value must be within the allowed tolerance specified by ESMA when compared to the sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Vol&gt; of the stored (in the CSDR7 database) monthly reports corresponding to the annual report.</control>
+		<error_code>ASF-021</error_code>
+		<error_message>The Annual Total Volume value is not within the allowed tolerance specified by ESMA compared to the sum of the Monthly Total Volume values of the stored Monthly reports corresponding to the Annual report.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.2</number>
+		<control>The &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Val&gt; value must be within the allowed tolerance specified by ESMA when compared to the sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Ttl&gt;.&lt;Val&gt; of the stored (in the CSDR7 database) monthly reports corresponding to the annual report.</control>
+		<error_code>ASF-022</error_code>
+		<error_message>The Annual Total Value value is not within the allowed tolerance specified by ESMA compared to the sum of the Monthly Total Value values of the stored Monthly reports corresponding to the Annual report.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.3</number>
+		<control>The &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; value must be within the allowed tolerance specified by ESMA when compared to the sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Vol&gt; of the stored (in the CSDR7 database) monthly reports corresponding to the annual report.</control>
+		<error_code>ASF-023</error_code>
+		<error_message>The Annual Settled Volume value is not within the allowed tolerance specified by ESMA compared to the sum of the Monthly Settled Volume values of the stored Monthly reports corresponding to the Annual report.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.4</number>
+		<control>The &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;Val&gt; value must be within the allowed tolerance specified by ESMA when compared to the sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Sttld&gt;.&lt;V al&gt; of the stored (in the CSDR7 database) monthly reports corresponding to the annual report.</control>
+		<error_code>ASF-024</error_code>
+		<error_message>The Annual Settled Value value is not within the allowed tolerance specified by ESMA compared to the sum of the Monthly Settled Value values of the stored Monthly reports corresponding to the Annual report.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.5</number>
+		<control>The &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; value must be within the allowed tolerance specified by ESMA when compared to the sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Vol&gt; of the stored (in the CSDR7 database) monthly reports corresponding to the annual report.</control>
+		<error_code>ASF-025</error_code>
+		<error_message>The Annual Failed Volume value is not within the allowed tolerance specified by ESMA compared to the sum of the Monthly Failed Volume values of the stored Monthly reports corresponding to the Annual report.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+	<rule>
+		<number>3.6</number>
+		<control>The &lt;AnlAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; value must be within the allowed tolerance specified by ESMA when compared to the sum of &lt;MnthlyAggt&gt;.&lt;Ttl&gt;.&lt;Faild&gt;.&lt;Val&gt; of the stored (in the CSDR7 database) monthly reports corresponding to the annual report.</control>
+		<error_code>ASF-026</error_code>
+		<error_message>The Annual Failed Value value is not within the allowed tolerance specified by ESMA compared to the sum of the Monthly Failed Value values of the stored Monthly reports corresponding to the Annual report.</error_message>
+		<record_identifier>No</record_identifier>
+		<error_warning>Error / Warning</error_warning>
+	</rule>
+
 </validation_rules>
