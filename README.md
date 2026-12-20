@@ -15,11 +15,18 @@
 
 | reporting | status | 
 | --------- | ------ |  
-| AIFMD     |  🟢    |
-| CSDR9     |  🟢    |
-| CSDR7     |  🟡    |
-| MMF       |  🔴    |
-| ESEF      |  🔴    |
+| AIFMD     |  ✅    |
+| CSDR9     |  ✅    |
+| CSDR7     |  ✅    |
+| MMF       |  ⛔    |
+| ESEF      |  ⛔    |
+
+✅ = implementation done, OK to file bugs 
+
+⚠️ = partly implemented, OK to file bugs
+
+⛔ = not started or too incomplete to use
+
 
 
 ## Specifications
