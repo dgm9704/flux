@@ -2,5 +2,6 @@
 <schema elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema">
   <import namespace="urn:iso:std:iso:20022:tech:xsd:head.001.001.01" schemaLocation="head.001.001.01.xsd" />
   <import namespace="urn:iso:std:iso:20022:tech:xsd:head.003.001.01" schemaLocation="head.003.001.01.xsd" />
-  <import namespace="urn:iso:std:iso:20022:tech:xsd:DRAFT6auth.093.001.01" schemaLocation="auth.093.001.01.xsd" />
+  <import namespace="urn:iso:std:iso:20022:tech:xsd:DRAFT6auth.093.001.01" schemaLocation="DRAFT6auth.093.001.01.xsd" />
+  <import namespace="urn:iso:std:iso:20022:tech:xsd:auth.031.001.01" schemaLocation="auth.031.001.01.xsd" />
 </schema>

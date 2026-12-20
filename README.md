@@ -13,13 +13,13 @@
 
 ## Implementation status
 
-| reporting | status | 
-| --------- | ------ |  
-| AIFMD     |  ✅    |
-| CSDR9     |  ✅    |
-| CSDR7     |  ✅    |
-| MMF       |  ⛔    |
-| ESEF      |  ⛔    |
+| reporting | status | note                     |
+| --------- | ------ | ----                     |
+| AIFMD     |  ✅    |                          |
+| CSDR9     |  ✅    |                          |
+| CSDR7     |  ✅    |                          |
+| MMF       |  ⛔    |                          |
+| ESEF      |  ⚠️    | filing rules implemented |
 
 ✅ = implementation done, OK to file bugs 
 
@@ -70,21 +70,21 @@ https://www.esma.europa.eu/sites/default/files/library/esma65-8-6561_csdr-techni
 
 If this gives errors, stop and correct them.
 ``` 
-xmllint report/aifm.xml --schema schema/aifmd.xsd --noout
+xmllint aifmd/report/aifm.xml --schema aifmd/schema/aifmd.xsd --noout
 ``` 
 or
 ``` 
-xmllint report/aif.xml --schema schema/aifmd.xsd --noout
+xmllint csdr7/report/csdr7m.xml --schema csdr7/schema/csdr7.xsd --noout
 ``` 
 
 2) Run the transformation:
 
 ``` 
-xsltproc aifmd.xslt report/aifm.xml
+xsltproc aifmd.xslt aifmd/report/aifm.xml
 ``` 
 or
 ``` 
-xsltproc aifmd.xslt report/aif.xml
+xsltproc csdr7.xslt csdr7/report/csdr7m.xml
 ``` 
 
 Sample output for aif validation errors:
@@ -114,6 +114,8 @@ Sample output for aif validation errors:
 
 ### Started implementing ESEF validations 
 
+### CSDR7 validations have been implemented!
+
 ### CSDR9 validations have been implemented!
 
 ### AIFMD validations have been implemented!
@@ -132,11 +134,8 @@ Sample output for aif validation errors:
 
 ## Next steps 
 - Think about packaging, instructions etc.
-- Add richer info about the error location and related values from specifications
-- Add more info about the validation to the error (perhaps controllable via argument)
 - If possible, find out the output format that ESMA uses!
 - There are some warnings also (WAF-*) - do they go into a "warning" element, or should there be a severity value?
-- Implement CSDR7 validations?
 - Implement MMF validations?
 - Implement ESEF validations?
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema elementFormDefault="qualified" xmlns="http://www.w3.org/2001/XMLSchema">
+  <import namespace="urn:iso:std:iso:20022:tech:xsd:auth.100.001.01" schemaLocation="auth.100.001.01.xsd" />
+  <import namespace="urn:iso:std:iso:20022:tech:xsd:auth.101.001.01" schemaLocation="auth.101.001.01.xsd" />
+</schema>
