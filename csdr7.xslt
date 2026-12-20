@@ -1166,6 +1166,12 @@
 	<!-- ASF-017 requires external information -->
 	<!-- ASF-018 requires external information -->
 
+	<!-- ASF-021 requires external information -->
+	<!-- ASF-022 requires external information -->
+	<!-- ASF-023 requires external information -->
+	<!-- ASF-024 requires external information -->
+	<!-- ASF-025 requires external information -->
+	<!-- ASF-026 requires external information -->
 
 	<xsl:template match="text()|@*">
 		<!-- <xsl:value-of select="."/> -->
